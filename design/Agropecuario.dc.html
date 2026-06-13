@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    [data-reveal] { opacity: 0; transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); }
+    [data-reveal="up"] { transform: translateY(30px); }
+    [data-reveal="left"] { transform: translateX(-30px); }
+    [data-reveal="right"] { transform: translateX(30px); }
+    [data-reveal].nc-in { opacity: 1 !important; transform: none !important; }
+      @media (max-width: 980px) {
+      [style*="repeat(6, 1fr)"] { grid-template-columns: repeat(3, 1fr) !important; }
+      [style*="repeat(5, 1fr)"] { grid-template-columns: repeat(3, 1fr) !important; }
+      [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+      [style*="repeat(3, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+      [style*="grid-template-columns: 1fr 1fr"],
+      [style*="grid-template-columns: 0.85fr 1fr"],
+      [style*="grid-template-columns: 0.9fr 1.1fr"],
+      [style*="grid-template-columns: 1.3fr 0.85fr"] { grid-template-columns: 1fr !important; }
+      h1 { font-size: 40px !important; }
+    }
+    @media (max-width: 620px) {
+      [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+      [style*="max-width: 1240px"] { padding-left: 22px !important; padding-right: 22px !important; }
+      [style*="padding: 104px 32px"], [style*="padding: 100px 32px"], [style*="padding: 96px 32px"] { padding-top: 58px !important; padding-bottom: 58px !important; }
+      h1 { font-size: 31px !important; line-height: 1.14 !important; }
+      h2 { font-size: 27px !important; line-height: 1.16 !important; }
+      [style*="width: 280px"] { max-width: 86vw !important; }
+    }
+  </style>
+</helmet>
+<div style="font-family: 'Manrope', sans-serif; background: #FAFAFA; color: #16242E; overflow-x: hidden;" data-screen-label="Agropecuario">
+
+  <dc-import name="NavBar" active="agro" hint-size="100%,76px"></dc-import>
+
+  <!-- HERO BAND -->
+  <section style="background: linear-gradient(120deg, #1B5E20 0%, #2E7D32 60%, #5A9A1E 100%); position: relative; overflow: hidden;">
+    <div style="position: absolute; bottom: -120px; left: -60px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(190,227,106,.22), transparent 70%);"></div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 84px 32px 76px; position: relative; z-index: 2;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #C7E6B8; margin-bottom: 22px;"><a href="Home.dc.html" style="color: #C7E6B8; text-decoration: none;">Inicio</a> / Desarrollo Agropecuario</div>
+      <div style="display: inline-flex; align-items: center; gap: 9px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px;">
+        <span style="width: 14px; height: 14px; border: 2.5px solid #fff; border-radius: 50%; border-right-color: transparent; transform: rotate(-45deg);"></span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 11.5px; letter-spacing: 1.5px; color: #fff; text-transform: uppercase;">Para productores</span>
+      </div>
+      <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 50px; line-height: 1.06; letter-spacing: -1.3px; color: #fff; margin: 0 0 20px; max-width: 780px; text-wrap: balance;">Del residuo al recurso: nutrientes que vuelven a la tierra</h1>
+      <p style="font-size: 18.5px; line-height: 1.6; color: #E2F2D9; max-width: 600px; margin: 0 0 32px;">Producimos compost y enmiendas orgánicas de calidad y brindamos servicios de campo para mejorar tus suelos de forma sostenible.</p>
+      <a href="Contacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #1B5E20; background: #BEE36A; padding: 15px 30px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 28px rgba(0,0,0,.18); transition: transform .18s;" style-hover="transform: translateY(-2px);">Consultar disponibilidad</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 100px 32px;">
+    <div data-reveal="up" style="margin-bottom: 52px; max-width: 620px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Nuestros productos</span>
+      <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.12; letter-spacing: -1px; color: #0A2750; margin: 16px 0 0;">Materia orgánica que rinde</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <div data-reveal="up" data-reveal-delay="0" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 22px; overflow: hidden; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="aspect-ratio: 16/10; background: repeating-linear-gradient(135deg, #DFE8DC 0 14px, #E9F0E6 14px 28px); display: flex; align-items: center; justify-content: center;"><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #7C8A96; background: #fff; padding: 7px 13px; border-radius: 999px;">FOTO · compost</span></div>
+        <div style="padding: 26px 26px 30px;">
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; color: #0A2750; margin: 0 0 9px;">Compost premium</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0 0 16px;">Enmienda estabilizada y madura, rica en materia orgánica para recuperar la estructura del suelo.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;"><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #2E7D32; background: #ECF6EC; padding: 5px 11px; border-radius: 999px;">Granel</span><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #2E7D32; background: #ECF6EC; padding: 5px 11px; border-radius: 999px;">Bolsa 25kg</span></div>
+        </div>
+      </div>
+      <div data-reveal="up" data-reveal-delay="100" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 22px; overflow: hidden; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="aspect-ratio: 16/10; background: repeating-linear-gradient(135deg, #DFE8DC 0 14px, #E9F0E6 14px 28px); display: flex; align-items: center; justify-content: center;"><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #7C8A96; background: #fff; padding: 7px 13px; border-radius: 999px;">FOTO · enmienda</span></div>
+        <div style="padding: 26px 26px 30px;">
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; color: #0A2750; margin: 0 0 9px;">Enmiendas orgánicas</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0 0 16px;">Mejoradores de suelo formulados según el cultivo y la región, con análisis de calidad por lote.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;"><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #2E7D32; background: #ECF6EC; padding: 5px 11px; border-radius: 999px;">A medida</span><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #2E7D32; background: #ECF6EC; padding: 5px 11px; border-radius: 999px;">Certificado</span></div>
+        </div>
+      </div>
+      <div data-reveal="up" data-reveal-delay="200" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 22px; overflow: hidden; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="aspect-ratio: 16/10; background: repeating-linear-gradient(135deg, #DFE8DC 0 14px, #E9F0E6 14px 28px); display: flex; align-items: center; justify-content: center;"><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #7C8A96; background: #fff; padding: 7px 13px; border-radius: 999px;">FOTO · sustrato</span></div>
+        <div style="padding: 26px 26px 30px;">
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; color: #0A2750; margin: 0 0 9px;">Sustratos y mezclas</h3>
+          <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0 0 16px;">Para viveros, huertas y producción intensiva. Liviano, aireado y con nutrientes disponibles.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;"><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #2E7D32; background: #ECF6EC; padding: 5px 11px; border-radius: 999px;">Vivero</span><span style="font-family: 'Space Mono', monospace; font-size: 11px; color: #2E7D32; background: #ECF6EC; padding: 5px 11px; border-radius: 999px;">Huerta</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS DE CAMPO -->
+  <section style="background: linear-gradient(180deg, #F3F7EE 0%, #FAFAFA 100%);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+        <div data-reveal="left">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Servicios de campo</span>
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; line-height: 1.12; letter-spacing: -1px; color: #0A2750; margin: 16px 0 24px;">Acompañamos al productor en cada etapa</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #E7EDE2; border-radius: 16px; padding: 18px 20px;"><span style="width: 40px; height: 40px; border-radius: 11px; background: #ECF6EC; display: flex; align-items: center; justify-content: center; flex: none;"><span style="width: 15px; height: 15px; border-radius: 50%; background: #2E7D32;"></span></span><div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16.5px; color: #0A2750;">Análisis de suelo</div><div style="font-size: 14px; color: #6B7A85; line-height: 1.55;">Diagnóstico de fertilidad para definir la enmienda y dosis correctas.</div></div></div>
+            <div style="display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #E7EDE2; border-radius: 16px; padding: 18px 20px;"><span style="width: 40px; height: 40px; border-radius: 11px; background: #ECF6EC; display: flex; align-items: center; justify-content: center; flex: none;"><span style="width: 15px; height: 15px; border: 2.5px solid #2E7D32;"></span></span><div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16.5px; color: #0A2750;">Asesoría agronómica</div><div style="font-size: 14px; color: #6B7A85; line-height: 1.55;">Plan de fertilización orgánica adaptado a tu cultivo y temporada.</div></div></div>
+            <div style="display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #E7EDE2; border-radius: 16px; padding: 18px 20px;"><span style="width: 40px; height: 40px; border-radius: 11px; background: #ECF6EC; display: flex; align-items: center; justify-content: center; flex: none;"><span style="width: 15px; height: 15px; border: 2.5px solid #2E7D32; border-radius: 4px;"></span></span><div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16.5px; color: #0A2750;">Aplicación y logística</div><div style="font-size: 14px; color: #6B7A85; line-height: 1.55;">Entrega y distribución en campo en toda la región del Norte Grande.</div></div></div>
+          </div>
+        </div>
+        <div data-reveal="right" style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 3/4; background: repeating-linear-gradient(135deg, #DFE8DC 0 14px, #E9F0E6 14px 28px); display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #7C8A96; background: #fff; padding: 9px 16px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.06);">FOTO · campo / aplicación</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 100px 32px;">
+    <div data-reveal="up" style="text-align: center; max-width: 640px; margin: 0 auto 52px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Por qué orgánico</span>
+      <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.12; letter-spacing: -1px; color: #0A2750; margin: 16px 0 0;">Suelos vivos, producción sostenible</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;">
+      <div data-reveal="up" data-reveal-delay="0" style="text-align: center; padding: 10px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #2E7D32;">+<span data-count="30">0</span>%</div><div style="font-size: 14.5px; color: #5A6B78; margin-top: 8px; line-height: 1.5;">Más retención de agua en suelo</div></div>
+      <div data-reveal="up" data-reveal-delay="100" style="text-align: center; padding: 10px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #2E7D32;">-<span data-count="40">0</span>%</div><div style="font-size: 14.5px; color: #5A6B78; margin-top: 8px; line-height: 1.5;">Menos fertilizante sintético</div></div>
+      <div data-reveal="up" data-reveal-delay="200" style="text-align: center; padding: 10px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #2E7D32;"><span data-count="100">0</span>%</div><div style="font-size: 14.5px; color: #5A6B78; margin-top: 8px; line-height: 1.5;">Origen trazable y local</div></div>
+      <div data-reveal="up" data-reveal-delay="300" style="text-align: center; padding: 10px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #2E7D32;"><span data-count="12">0</span></div><div style="font-size: 14.5px; color: #5A6B78; margin-top: 8px; line-height: 1.5;">Meses de proceso controlado</div></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background: linear-gradient(120deg, #2E7D32 0%, #1B5E20 100%);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; text-align: center;">
+      <h2 data-reveal="up" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -1px; color: #fff; margin: 0 0 16px;">Sumá materia orgánica a tu producción</h2>
+      <p data-reveal="up" data-reveal-delay="80" style="font-size: 18px; color: rgba(255,255,255,.92); max-width: 540px; margin: 0 auto 30px;">Pedí asesoramiento y cotización de compost y enmiendas para tu campo.</p>
+      <a data-reveal="up" data-reveal-delay="160" href="Contacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #1B5E20; background: #BEE36A; padding: 16px 32px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 30px rgba(0,0,0,.2); display: inline-block; transition: transform .18s;" style-hover="transform: translateY(-2px);">Consultar al equipo agro</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() { this._boot = setTimeout(() => this._setup(document), 60); }
+  _setup(root) {
+    const reveals = Array.from(root.querySelectorAll('[data-reveal]'));
+    reveals.forEach(el => { el.style.transitionDelay = (el.getAttribute('data-reveal-delay') || '0') + 'ms'; el.style.willChange = 'opacity, transform'; });
+    const reveal = (el) => { if (el.classList.contains('nc-in')) return; el.classList.add('nc-in'); if (el.hasAttribute('data-count')) this._animateCount(el); };
+    const check = () => { const vh = window.innerHeight || 800; reveals.forEach(el => { if (el.classList.contains('nc-in')) return; const r = el.getBoundingClientRect(); if (r.top < vh * 0.9 && r.bottom > 0) reveal(el); }); };
+    this._check = check;
+    document.addEventListener('scroll', check, { passive: true, capture: true });
+    window.addEventListener('resize', check);
+    requestAnimationFrame(() => { check(); requestAnimationFrame(check); });
+    this._poll = setInterval(() => { check(); if (reveals.every(el => el.classList.contains('nc-in'))) clearInterval(this._poll); }, 180);
+    this._fb = setTimeout(() => clearInterval(this._poll), 30000);
+  }
+  _animateCount(el) {
+    if (el._counted) return; el._counted = true;
+    const target = parseFloat(el.getAttribute('data-count')) || 0;
+    const fmt = el.getAttribute('data-fmt');
+    const out = el.matches('span') ? el : (el.querySelector('div') || el);
+    const dur = 1700, start = performance.now();
+    const fmtVal = v => fmt === 'es' ? Math.round(v).toLocaleString('es-AR') : String(Math.round(v));
+    const step = now => { const t = Math.min(1, (now - start) / dur); const e = 1 - Math.pow(1 - t, 3); out.textContent = fmtVal(target * e); if (t < 1) requestAnimationFrame(step); else out.textContent = fmtVal(target); };
+    requestAnimationFrame(step);
+  }
+  componentWillUnmount() { if (this._boot) clearTimeout(this._boot); if (this._fb) clearTimeout(this._fb); if (this._poll) clearInterval(this._poll); if (this._check) { document.removeEventListener('scroll', this._check, { capture: true }); window.removeEventListener('resize', this._check); } }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

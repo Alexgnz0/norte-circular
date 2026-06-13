@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norte Circular — Ronda de Inversión</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --eco:#99CC00; --agro:#2E7D32; --azul:#0D47A1;
+    --grafito:#333333; --blanco:#FAFAFA;
+    --ink:#1c2333; --muted:#5c6678; --line:#e4e8ef;
+    --grad:linear-gradient(120deg,var(--agro),var(--eco));
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--grafito);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .deck{scroll-snap-type:y mandatory;height:100vh;overflow-y:scroll}
+  .slide{scroll-snap-align:start;min-height:100vh;width:100%;display:flex;flex-direction:column;justify-content:center;padding:5.5vh 7.5vw;position:relative;background:var(--blanco)}
+  .slide.dark{background:#0e1726;color:#eef2f8}
+  .slide.brand{background:radial-gradient(120% 120% at 80% 0%,#2E7D32 0%,#163d1c 55%,#0c2412 100%);color:#fff}
+  .slide.azul{background:linear-gradient(150deg,#0D47A1,#08306b);color:#fff}
+  .eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--agro);margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+  .dark .eyebrow,.brand .eyebrow,.azul .eyebrow{color:var(--eco)}
+  .eyebrow::before{content:"";width:30px;height:3px;background:var(--eco);border-radius:2px}
+  h1{font-size:clamp(2.4rem,6vw,5rem);font-weight:900;line-height:1.02;letter-spacing:-.02em}
+  h2{font-size:clamp(1.7rem,3.6vw,2.9rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:1.2rem;max-width:20ch}
+  h2.wide{max-width:26ch}
+  h2 .hl{color:var(--agro)} .dark h2 .hl,.brand h2 .hl,.azul h2 .hl{color:var(--eco)}
+  p.lead{font-size:clamp(1rem,1.5vw,1.3rem);color:var(--muted);max-width:62ch;line-height:1.6}
+  .dark p.lead,.brand p.lead,.azul p.lead{color:#b3c0d6}
+  p.body{font-size:clamp(.95rem,1.2vw,1.08rem);line-height:1.65;max-width:64ch;color:var(--ink);margin-top:.4rem}
+  .dark p.body,.brand p.body,.azul p.body{color:#cdd7e8}
+  .num{position:absolute;top:4.5vh;right:7.5vw;font-size:.74rem;font-weight:800;color:var(--muted);letter-spacing:.12em}
+  .brand .num,.dark .num,.azul .num{color:#8694ad}
+
+  .cover-logo{width:min(340px,50vw);filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));margin-bottom:1.8rem}
+  .cover-title{font-size:clamp(2.6rem,7vw,6rem);font-weight:900;letter-spacing:-.03em;line-height:1}
+  .cover-sub{font-size:clamp(1rem,2vw,1.45rem);font-weight:500;color:#cfe8c6;margin-top:1rem;max-width:34ch}
+  .cover-tag{margin-top:2.2rem;display:inline-flex;align-items:center;gap:.7rem;font-weight:800;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:.7rem 1.4rem;border-radius:100px;font-size:.95rem;letter-spacing:.05em}
+
+  .grid{display:grid;gap:1rem;margin-top:.4rem}
+  .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.3rem 1.4rem;box-shadow:0 6px 22px rgba(20,30,50,.05)}
+  .dark .card,.brand .card,.azul .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13)}
+  .card .kick{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--agro);display:block;margin-bottom:.55rem}
+  .dark .card .kick,.brand .card .kick,.azul .card .kick{color:var(--eco)}
+  .card h3{font-size:1.02rem;font-weight:800;margin-bottom:.45rem;line-height:1.25}
+  .card p{font-size:.9rem;color:var(--muted);line-height:1.55}
+  .dark .card p,.brand .card p,.azul .card p{color:#aebbd0}
+  .pill{display:inline-block;background:var(--eco);color:#1a2b00;font-weight:800;font-size:.68rem;letter-spacing:.07em;padding:.32rem .7rem;border-radius:100px;text-transform:uppercase}
+
+  .chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:.45rem;margin-top:1.3rem}
+  .chain .step{flex:1 1 0;min-width:130px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--eco);border-radius:11px;padding:.95rem .9rem}
+  .chain .step b{display:block;font-size:.64rem;color:var(--agro);letter-spacing:.1em;margin-bottom:.35rem;text-transform:uppercase}
+  .chain .step span{font-weight:700;font-size:.9rem;line-height:1.3;display:block}
+  .chain .step em{font-style:normal;font-size:.78rem;color:var(--muted);display:block;margin-top:.3rem;line-height:1.4}
+  .chain .arrow{align-self:center;color:var(--eco);font-size:1.3rem;font-weight:900}
+  .dark .chain .step{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.15)}
+  .dark .chain .step b{color:var(--eco)}
+  .dark .chain .step span{color:#eef2f8}
+  .dark .chain .step em{color:#aebbd0}
+
+  .stat .big{font-size:clamp(2rem,4.4vw,3.3rem);font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .azul .stat .big,.dark .stat .big{background:linear-gradient(120deg,#fff,var(--eco));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .lbl{font-size:.82rem;color:var(--muted);margin-top:.5rem;font-weight:600;line-height:1.4}
+  .dark .stat .lbl,.brand .stat .lbl,.azul .stat .lbl{color:#aebbd0}
+
+  table{width:100%;border-collapse:collapse;margin-top:.9rem;font-size:.9rem}
+  th,td{text-align:left;padding:.62rem .8rem;border-bottom:1px solid var(--line)}
+  th{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:800}
+  .dark th,.dark td,.brand th,.brand td,.azul th,.azul td{border-color:rgba(255,255,255,.13)}
+  td b{color:var(--agro)} .dark td b,.brand td b,.azul td b{color:var(--eco)}
+  .pos{color:var(--agro);font-weight:800} .neg{color:#d35400;font-weight:800}
+  .azul .pos,.dark .pos{color:var(--eco)}
+
+  ul.clean{list-style:none;margin-top:.6rem;display:flex;flex-direction:column;gap:.7rem}
+  ul.clean li{padding-left:1.5rem;position:relative;font-size:1rem;line-height:1.5;color:var(--ink)}
+  .dark ul.clean li,.brand ul.clean li,.azul ul.clean li{color:#dfe6f2}
+  ul.clean li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:2px;background:var(--eco)}
+  ul.clean li b{color:var(--agro)} .dark ul.clean li b,.brand ul.clean li b,.azul ul.clean li b{color:var(--eco)}
+  .two-col{display:grid;grid-template-columns:1.1fr 1fr;gap:2.6rem;align-items:center}
+  .note{font-size:.76rem;color:var(--muted);margin-top:1.1rem;font-style:italic;max-width:70ch}
+  .dark .note,.brand .note,.azul .note{color:#8694ad}
+
+  .progress{position:fixed;top:0;left:0;height:4px;background:var(--grad);width:0;z-index:50;transition:width .25s}
+  .nav{position:fixed;bottom:20px;right:24px;display:flex;gap:8px;z-index:50}
+  .nav button{width:40px;height:40px;border-radius:50%;border:none;background:rgba(46,125,50,.92);color:#fff;font-size:1.15rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.15s}
+  .nav button:hover{background:var(--agro);transform:translateY(-2px)}
+  .brandmark{position:fixed;bottom:22px;left:24px;z-index:50;display:flex;align-items:center;gap:.5rem;font-size:.68rem;font-weight:800;letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.4);padding:.38rem .8rem;border-radius:100px;backdrop-filter:blur(4px)}
+  .brandmark img{height:20px}
+
+  @media (max-width:860px){.g2,.g3,.g4{grid-template-columns:1fr}.two-col{grid-template-columns:1fr;gap:1.4rem}.num{right:6vw}}
+  @media print{.deck{height:auto;overflow:visible}.slide{min-height:100vh;page-break-after:always}.nav,.progress,.brandmark{display:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 · COVER -->
+  <section class="slide brand" style="align-items:flex-start;background:linear-gradient(110deg, rgba(12,36,18,.94) 0%, rgba(22,61,28,.82) 42%, rgba(12,36,18,.45) 100%), url('assets/principal.jpg') center/cover">
+    <span class="num">01 / 18</span>
+    <img src="assets/logo.png" alt="Norte Circular" class="cover-logo">
+    <div class="cover-title">Norte Circular</div>
+    <p class="cover-sub">Transformamos los residuos del Norte Grande en recursos, y mantenemos ese valor dentro de Argentina.</p>
+    <div class="cover-tag">Oportunidad de inversión · 2026</div>
+  </section>
+
+  <!-- 2 · TESIS -->
+  <section class="slide">
+    <span class="num">02 / 18</span>
+    <div class="two-col" style="grid-template-columns:1.05fr .95fr">
+      <div>
+        <div class="eyebrow">La tesis</div>
+        <h2 class="wide">Tomamos el control de la cadena de reciclaje de cada municipio, de punta a punta.</h2>
+        <p class="body">Norte Circular es una cooperativa que llega a cada municipio del Norte Grande con una propuesta concreta: organizar y operar la gestión de sus residuos a cambio de algo que hoy nadie le ofrece —el control y la <strong>trazabilidad</strong> de cada kilo. Sobre esa base construimos una integración vertical que va del residuo a la materia prima, de la materia prima al producto terminado, y del producto terminado de vuelta al municipio. Cada eslabón queda dentro de la cooperativa, y cada kilo deja un registro que se convierte en crédito verde, en identidad de marca y en ventaja de costos.</p>
+      </div>
+      <figure style="margin:0">
+        <img src="assets/municipio.jpg" alt="Basural municipal del Norte Grande" style="width:100%;height:auto;max-height:66vh;object-fit:cover;border-radius:16px;box-shadow:0 16px 40px rgba(20,30,50,.18)">
+        <figcaption style="font-size:.78rem;color:var(--muted);margin-top:.6rem;font-style:italic">El RSU que hoy se entierra: nuestro punto de partida.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 · PROBLEMA -->
+  <section class="slide">
+    <span class="num">03 / 18</span>
+    <div class="eyebrow">El problema</div>
+    <h2 class="wide">El residuo del Norte Grande se desperdicia y su valor se va del país.</h2>
+    <div class="grid g3">
+      <div class="card"><span class="kick">Operación sin orden</span><h3>Gestión municipal improvisada</h3><p>La gestión de residuos sólidos urbanos (RSU) de cada municipio opera sin organización ni infraestructura estandarizada. Buena parte del material recuperable termina enterrado por falta de prensas, cintas o logística.</p></div>
+      <div class="card"><span class="kick">Sin registro</span><h3>Imposible demostrar la gestión</h3><p>Sin saber de dónde salió y a dónde fue cada kilo, los municipios no acceden a fondos ni créditos verdes, y los productores no pueden certificar el tratamiento de sus residuos para exportar.</p></div>
+      <div class="card"><span class="kick">Valor que se fuga</span><h3>El reciclado no compite</h3><p>El poco material que se recupera se vende como commodity sin procesar, o se enfrenta a producto importado de China e India a precio de remate. La cadena de valor nunca llega a formarse en la región.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 · OPORTUNIDAD -->
+  <section class="slide dark">
+    <span class="num">04 / 18</span>
+    <div class="eyebrow">Por qué ahora</div>
+    <h2 class="wide">Tres fuerzas empujan en la misma dirección.</h2>
+    <div class="grid g3">
+      <div class="card"><span class="kick">Regulación</span><h3>Presión sobre los RSU</h3><p>La exigencia normativa sobre la gestión de residuos sólidos urbanos crece año a año. Los municipios necesitan un socio que les resuelva la operación y les muestre resultados medibles.</p></div>
+      <div class="card"><span class="kick">Financiamiento</span><h3>Créditos verdes disponibles</h3><p>Existen fondos y créditos verdes para municipios y productores que demuestren gestión ambiental. La traba siempre fue la misma: nadie podía probar el dato. Nosotros sí.</p></div>
+      <div class="card"><span class="kick">Exportación</span><h3>La UE exige trazabilidad</h3><p>El agro exportador necesita acreditar el correcto tratamiento de sus residuos plásticos —silobolsa, envases de fitosanitarios— para colocar su producción en la Unión Europea.</p></div>
+    </div>
+    <p class="note">El Norte Grande concentra esta demanda con muy baja competencia formal en reciclaje integral. El que arme la red primero, la consolida.</p>
+  </section>
+
+  <!-- 5 · SOLUCIÓN -->
+  <section class="slide brand">
+    <span class="num">05 / 18</span>
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">La solución</div>
+        <h2>Una red circular trazable e integrada verticalmente.</h2>
+        <p class="lead">Operamos la cadena completa —desde el residuo en el municipio hasta el producto terminado— y le damos a cada kilo un registro continuo. Ese dato es, a la vez, el motor de los créditos verdes, el respaldo de nuestra marca y la base de una estructura de costos que el importado no puede igualar.</p>
+      </div>
+      <ul class="clean">
+        <li><b>Control operativo:</b> entramos al municipio y nos hacemos cargo de la gestión.</li>
+        <li><b>Trazabilidad:</b> seguimos cada kilo a lo largo de toda la cadena.</li>
+        <li><b>Integración vertical:</b> capturamos el margen de cada eslabón.</li>
+        <li><b>Re-inyección:</b> devolvemos producto terminado al propio municipio.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · PROPUESTA AL MUNICIPIO -->
+  <section class="slide">
+    <span class="num">06 / 18</span>
+    <div class="eyebrow">Cómo entramos · La red de nodos</div>
+    <h2 class="wide">Llegamos a cada municipio con una propuesta para tomar el control de su reciclaje.</h2>
+    <p class="body">No vendemos una máquina ni un software suelto: nos sentamos con el municipio y le ofrecemos operar su gestión de residuos. A partir de ahí organizamos una red regional de nodos según la capacidad instalada de cada centro.</p>
+    <div class="grid g2" style="margin-top:1.1rem">
+      <div class="card" style="border-top:4px solid var(--agro)"><span class="kick">Nodo central</span><h3>Los que ya tienen estructura</h3><p>Los municipios cuyo RSU ya cuenta con infraestructura —prensa, cinta transportadora, chipeadora, compactadora— se convierten en nodos centrales de procesamiento y concentración del material de su zona.</p></div>
+      <div class="card" style="border-top:4px solid var(--eco)"><span class="kick">Nodo satélite</span><h3>Los que no la tienen</h3><p>A los centros más chicos los equipamos nosotros —les proveemos prensa, cinta y demás— para que puedan acopiar y compactar. Su material se deriva luego al nodo central más cercano para industrializarse.</p></div>
+    </div>
+    <p class="note">El municipio gana orden, cumplimiento normativo y acceso a créditos verdes. Nosotros ganamos el control de la materia prima desde el origen.</p>
+  </section>
+
+  <!-- PROGRAMA EDUCATIVO -->
+  <section class="slide">
+    <span class="num"></span>
+    <div class="eyebrow">El quiebre cultural · La movida sustentable</div>
+    <h2 class="wide">Educamos desde la base y convertimos el reciclaje en un movimiento.</h2>
+    <p class="body">Cuando tomamos el RSU no solo organizamos plantas y ordenamos a los grandes generadores para la recolección diferenciada: le entregamos al municipio una plataforma de marca blanca para llevar el reciclaje a las escuelas. Los chicos separan plástico y aluminio, suman kilos que se transforman en puntos, y compiten entre instituciones. No es solo logística: es una acción que deja aprendizaje y un beneficio institucional concreto.</p>
+    <div class="grid g3" style="margin-top:1.1rem">
+      <div class="card"><span class="kick">La herramienta</span><h3>App de marca blanca</h3><p>Cada escuela carga su proyecto y se convierte en punto verde. La plataforma lleva la marca del municipio: el rédito es suyo.</p></div>
+      <div class="card"><span class="kick">El incentivo</span><h3>Kilos que se vuelven premios</h3><p>Los kilos reciclados acumulan puntos canjeables: la escuela se pinta, los alumnos ganan buzos de promoción y viajes de egresados.</p></div>
+      <div class="card"><span class="kick">El resultado</span><h3>Una generación distinta</h3><p>La competencia sana entre escuelas instala el hábito desde la infancia. El quiebre cultural empieza en la base y se vuelve permanente.</p></div>
+    </div>
+  </section>
+
+  <!-- LA MONEDA DE CAMBIO -->
+  <section class="slide brand">
+    <span class="num"></span>
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">Por qué el municipio dice que sí</div>
+        <h2>No pagamos por el control del RSU: lo intercambiamos por capital político.</h2>
+        <p class="lead">Para un intendente, la gestión de residuos es un problema caro y sin rédito visible. Nosotros se lo damos vuelta: la movida sustentable y el programa escolar generan marketing y visibilidad política con su nombre. Esa visibilidad —sumada a los créditos verdes y a la basura que vuelve hecha producto— es la moneda con la que se compra el control de la operación.</p>
+      </div>
+      <ul class="clean">
+        <li><b>Visibilidad política:</b> una acción ambiental de alto impacto mediático, con la marca del municipio.</li>
+        <li><b>Créditos verdes:</b> la trazabilidad desbloquea financiamiento para obra y servicios.</li>
+        <li><b>Re-inyección:</b> la misma basura vuelve en viviendas sociales, plazas, parques y escuelas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7 · CADENA OPERATIVA -->
+  <section class="slide dark">
+    <span class="num"></span>
+    <div class="eyebrow">La cadena operativa</div>
+    <h2 class="wide">Del residuo urbano al producto terminado, en cuatro niveles encadenados.</h2>
+    <div class="chain">
+      <div class="step"><b>1 · Nodo satélite</b><span>Compactado</span><em>Al municipio chico le proveemos prensa, cinta y retro. Su material reciclable sale compactado hacia el nodo central.</em></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>2 · Nodo central</b><span>Picado y lavado</span><em>El municipio con infraestructura —picadora, lavadora, chipeadora— deja el plástico picado y lavado, listo para industrializar.</em></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>3 · Industrialización I</b><span>Materia prima</span><em>Extrusora y chipeadora —en el mismo RSU o cerca, según convenio— peletizan el plástico y generan materia prima.</em></div>
+      <div class="arrow">→</div>
+      <div class="step" style="border-top-color:var(--azul)"><b>4 · Industrialización II</b><span>Producto final</span><em>Soplado e inyección dan el producto terminado; el compost se enriquece en nutrientes. Techos PVC, madera deck, mobiliario.</em></div>
+    </div>
+    <p class="note">Cada transición entre niveles queda registrada: la trazabilidad acompaña al material desde el contenedor hasta la góndola.</p>
+  </section>
+
+  <!-- 8 · RE-INYECCIÓN / LOOP CERRADO -->
+  <section class="slide">
+    <span class="num">08 / 18</span>
+    <div class="eyebrow">El círculo se cierra</div>
+    <h2 class="wide">Parte de lo que producimos vuelve al municipio que generó el residuo.</h2>
+    <p class="body">El modelo no termina en la venta: una porción de la producción se re-inyecta en el propio territorio, resolviendo necesidades concretas del municipio y de sus grandes generadores con material que antes era basura.</p>
+    <div class="grid g4" style="margin-top:1rem">
+      <div class="card"><span class="kick">Vivienda</span><h3>Placas sustitutas de PVC</h3><p>Placas de plástico reciclado para viviendas sociales del municipio.</p></div>
+      <div class="card"><span class="kick">Campo</span><h3>Postes de madera reciclada</h3><p>Postes para cercado, una demanda permanente del sector agropecuario.</p></div>
+      <div class="card"><span class="kick">Espacio público</span><h3>Juegos de parques</h3><p>Tablas de madera plástica para juegos infantiles y mobiliario urbano.</p></div>
+      <div class="card"><span class="kick">Generadores</span><h3>Basureros diferenciados</h3><p>Contenedores para hoteles, restaurantes e industrias a precio preferencial.</p></div>
+    </div>
+  </section>
+
+  <!-- 9 · TRAZABILIDAD / MOAT -->
+  <section class="slide dark">
+    <span class="num">09 / 18</span>
+    <div class="two-col">
+      <div>
+        <div class="eyebrow">El activo defendible</div>
+        <h2>La trazabilidad es nuestro foso.</h2>
+        <p class="lead">El dato de cada kilo es barato de construir, pero imposible de copiar sin operar físicamente la cadena. Cada kilo trazado profundiza la ventaja: alimenta los créditos verdes, respalda la marca y hace más denso el ecosistema. Un competidor que quiera replicarlo tiene que empezar de cero, municipio por municipio.</p>
+      </div>
+      <ul class="clean">
+        <li>Habilita <b>créditos verdes</b> verificables para municipios y productores.</li>
+        <li>Respalda cada producto con su <b>historia de origen</b>.</li>
+        <li>Convierte la operación en <b>datos propios</b> que nadie más tiene.</li>
+        <li>Crece con cada municipio: <b>efecto red</b>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 · SELLO CIRSULAR -->
+  <section class="slide">
+    <span class="num">10 / 18</span>
+    <div class="eyebrow">La marca</div>
+    <h2 class="wide">El Sello Circular: la certificación que vuelve visible el impacto.</h2>
+    <p class="body">Así como el "Sin TACC" distingue de un vistazo a un producto apto para celíacos, el Sello Circular distingue a todo lo que pasó por nuestra cadena con trazabilidad comprobable. Es, al mismo tiempo, una etiqueta de producto y una credencial de actor responsable.</p>
+    <div class="grid g3" style="margin-top:1rem">
+      <div class="card"><span class="kick">En el producto</span><h3>Identidad verde</h3><p>Acredita que el producto nació de material recuperado y trazado de punta a punta. Diferenciación real en góndola.</p></div>
+      <div class="card"><span class="kick">En el servicio</span><h3>Hoteles y bares circulares</h3><p>Distingue a hoteles, restaurantes y bares que separan y gestionan bien sus residuos. Filtrable en plataformas como Booking o Airbnb.</p></div>
+      <div class="card"><span class="kick">En el agro</span><h3>Credencial de exportación</h3><p>Acredita ante la UE el correcto tratamiento de silobolsa y fitosanitarios, y respalda la solicitud de créditos verdes del productor.</p></div>
+    </div>
+  </section>
+
+  <!-- B2B ENGINE -->
+  <section class="slide dark">
+    <span class="num"></span>
+    <div class="eyebrow">El motor B2B · La comunidad cerrada</div>
+    <h2 class="wide">Quien quiere el Sello nos compra la materia prima; nosotros le conseguimos las ventas.</h2>
+    <p class="body">El Sello Circular no viaja solo: lo acompaña, como marca Norte Circular, un <strong>B2B con marketing fuerte, equipo de community managers y desarrolladores</strong>. Para entrar, la empresa nos compra la materia prima reciclada. A cambio trabajamos su producto como propio: reviews, análisis, desarrollo de marca, publicación en el B2B y generación de ventas. Si vende más, nos compra más material —y así nuestro excedente de producción siempre tiene comprador.</p>
+    <div class="grid g3" style="margin-top:1.1rem">
+      <div class="card"><span class="kick">La condición</span><h3>Compra de materia prima</h3><p>El acceso al Sello y a la comunidad exige comprarnos el pellet o recuperado. Unidad de negocio cerrada de punta a punta.</p></div>
+      <div class="card"><span class="kick">El servicio</span><h3>Marca, reviews y ventas</h3><p>Nuestro equipo de CM y desarrolladores reseña, analiza y desarrolla la marca del producto, lo publica en el B2B y le consigue compradores.</p></div>
+      <div class="card"><span class="kick">El círculo</span><h3>Demanda asegurada</h3><p>Cuanto más venden ellos, más materia prima nos compran. El excedente de nuestra producción tiene salida garantizada.</p></div>
+    </div>
+  </section>
+
+  <!-- AGRO -->
+  <section class="slide">
+    <span class="num"></span>
+    <div class="eyebrow">El agro · De problema a credencial</div>
+    <h2 class="wide">Le quitamos al productor un problema y le devolvemos una ventaja exportadora.</h2>
+    <p class="body">El residuo plástico del campo —silobolsa, bidones de fitosanitarios— es hoy un dolor de cabeza sin destino claro. Nosotros lo retiramos, lo trazamos y lo industrializamos. A cambio, el productor obtiene algo que vale oro a la hora de exportar a Europa: la prueba documentada de cómo gestiona su huella ambiental.</p>
+    <div class="grid g3" style="margin-top:1.1rem">
+      <div class="card"><span class="kick">Le sacamos el problema</span><h3>Residuo retirado y trazado</h3><p>Silobolsa y envases de fitosanitarios dejan de ser un pasivo: los recolectamos, certificamos su tratamiento y los reincorporamos a la cadena.</p></div>
+      <div class="card"><span class="kick">Impacto exportador</span><h3>Mejor posición ante la UE</h3><p>El productor demuestra el manejo de su huella de carbono y respalda su producción con trazabilidad, ganando peso en mercados que lo exigen.</p></div>
+      <div class="card"><span class="kick">Financiamiento</span><h3>Créditos verdes y retorno</h3><p>Accede a créditos verdes y recibe de vuelta postes y madera reciclada para cercado. El círculo también se cierra en el campo.</p></div>
+    </div>
+  </section>
+
+  <!-- 11 · ACTORES -->
+  <section class="slide">
+    <span class="num"></span>
+    <div class="eyebrow">El ecosistema</div>
+    <h2 class="wide">Cinco actores que se necesitan entre sí.</h2>
+    <div class="grid g3">
+      <div class="card"><span class="kick">Cliente principal · B2G</span><h3>Municipios</h3><p>Contratan la operación de su RSU. Ganan orden, cumplimiento y créditos verdes; reciben de vuelta producto para vivienda y espacio público.</p></div>
+      <div class="card"><span class="kick">Generadores</span><h3>Hoteles, restaurantes e industria</h3><p>Entregan residuo ya clasificado, obtienen el Sello y acceden a basureros y beneficios. Compiten por reputación verde.</p></div>
+      <div class="card"><span class="kick">Generador y cliente</span><h3>Productores agropecuarios</h3><p>Trazan sus residuos plásticos para exportar y sumar créditos verdes, compran postes y madera reciclada para cercado, y acceden a transporte con descuento vía GEX en plena cosecha.</p></div>
+      <div class="card"><span class="kick">Base social</span><h3>Ciudadanos y escuelas</h3><p>La recolección diferenciada del vecino alimenta a la escuela convertida en punto verde. El quiebre cultural arranca desde la infancia.</p></div>
+      <div class="card"><span class="kick">Demanda B2B</span><h3>Industrias y constructoras</h3><p>Compran materia prima reciclada y producto terminado —madera plástica, techos PVC— con respaldo de trazabilidad.</p></div>
+      <div class="card" style="border-top:4px solid var(--eco)"><span class="kick">Columna logística</span><h3>GEX, el socio de transporte</h3><p>Mueve el material entre nodos sin viajes vacíos y conecta a cada actor con la red. Lo desarrollamos en la próxima lámina.</p></div>
+    </div>
+  </section>
+
+  <!-- 12 · GEX -->
+  <section class="slide azul">
+    <span class="num">12 / 18</span>
+    <div class="eyebrow">Integración estratégica · GEX</div>
+    <h2 class="wide">GEX es la columna logística que hace rentable toda la red.</h2>
+    <p class="body">GEX (Global Express Logística) es nuestra plataforma de transporte tipo "Uber de camiones": conecta a quien necesita despachar una carga con los camioneros disponibles. Su mayor virtud resuelve justo nuestro mayor costo: <strong>elimina los viajes de vuelta vacíos</strong>. El camión que lleva producto terminado a un municipio puede volver cargado con material reciclable de un nodo satélite. La logística deja de ser un gasto y se vuelve parte del círculo.</p>
+    <div class="grid g3" style="margin-top:1rem">
+      <div class="card"><span class="kick">Sinergia operativa</span><h3>Material entre nodos</h3><p>GEX transporta el material de los nodos satélite a los centrales y el producto terminado de vuelta al municipio, optimizando cada ruta y cada retorno.</p></div>
+      <div class="card"><span class="kick">Incentivo verde</span><h3>Descuento a quien baja su huella</h3><p>Los productores que adhieren a la recolección diferenciada y reducen su huella de carbono acceden a tarifas de transporte con descuento, clave en época de cosecha.</p></div>
+      <div class="card"><span class="kick">Reputación compartida</span><h3>Puntos que cruzan ambas redes</h3><p>El sistema de puntos y estrellas de GEX se enlaza con el Sello Circular: aportar al círculo suma reputación, beneficios y visibilidad en las dos plataformas.</p></div>
+    </div>
+    <p class="body" style="margin-top:1.1rem">GEX además alquila <strong>galpones estratégicos en parques industriales de todo el país</strong>: ofrece alquiler logístico a empresas, genera empleo local y habilita el cross-dock. Una empresa de Tierra del Fuego despacha cuatro camiones de mercadería a un galpón; desde ahí la distribución capilar al Norte Grande se hace con equipos más chicos —Kangoo, camionetas— optimizando cada tramo del recorrido.</p>
+  </section>
+
+  <!-- 13 · MODELO DE NEGOCIO -->
+  <section class="slide">
+    <span class="num">13 / 18</span>
+    <div class="eyebrow">Modelo de negocio</div>
+    <h2 class="wide">Seis fuentes de ingreso sobre una misma operación.</h2>
+    <table>
+      <thead><tr><th>Fuente</th><th>Quién paga</th><th>Naturaleza</th></tr></thead>
+      <tbody>
+        <tr><td><b>Servicio de gestión</b></td><td>Municipios (B2G)</td><td>Contrato recurrente por operar el RSU</td></tr>
+        <tr><td><b>Materia prima reciclada</b></td><td>Industria (B2B)</td><td>Venta de pellet, compost y recuperado</td></tr>
+        <tr><td><b>Producto terminado</b></td><td>Constructoras, agro, retail</td><td>Madera plástica, techos PVC, mobiliario</td></tr>
+        <tr><td><b>Re-inyección municipal</b></td><td>Municipios</td><td>Provisión de producto para vivienda y obra pública</td></tr>
+        <tr><td><b>Sello Circular</b></td><td>Generadores y productores</td><td>Certificación y membresía de comunidad</td></tr>
+        <tr><td><b>Logística GEX</b></td><td>Toda la red + terceros</td><td>Comisión por carga transportada</td></tr>
+      </tbody>
+    </table>
+    <p class="note">A esto se suman los créditos verdes que el modelo desbloquea para el cliente, reforzando la disposición a pagar.</p>
+  </section>
+
+  <!-- 14 · ESTRATEGIA -->
+  <section class="slide dark">
+    <span class="num">14 / 18</span>
+    <div class="eyebrow">Estrategia · Acelerar al máximo</div>
+    <h2 class="wide">Captura territorial antes que la competencia despierte.</h2>
+    <p class="lead">El modelo gana por densidad de red: cuantos más municipios y nodos conectados, más barata la logística, más volumen de materia prima y más fuerte la marca. Por eso no vamos despacio. Con esta ronda desplegamos infraestructura en múltiples municipios en paralelo, montamos la industrialización y arrancamos la producción final, para consolidar la región antes de que aparezca un competidor formal.</p>
+    <div class="grid g3" style="margin-top:1.4rem">
+      <div class="card"><span class="kick">Frente 1</span><h3>Red de nodos</h3><p>Equipar municipios y conectarlos en la red de procesamiento.</p></div>
+      <div class="card"><span class="kick">Frente 2</span><h3>Industrialización</h3><p>Plantas de peletizado, compost y recuperado de materia prima.</p></div>
+      <div class="card"><span class="kick">Frente 3</span><h3>Producción y marca</h3><p>Línea de producto final, Sello Circular y despliegue de GEX.</p></div>
+    </div>
+  </section>
+
+  <!-- 15 · ROADMAP -->
+  <section class="slide">
+    <span class="num">15 / 18</span>
+    <div class="eyebrow">Roadmap 18 meses</div>
+    <h2 class="wide">De los primeros nodos a una red regional industrializada.</h2>
+    <table>
+      <thead><tr><th>Período</th><th>Foco</th><th>Hito de éxito</th></tr></thead>
+      <tbody>
+        <tr><td><b>Meses 1–3</b></td><td>Constitución, primeros municipios y plataforma de trazabilidad</td><td>Nodos centrales y satélites operando con material trazado</td></tr>
+        <tr><td><b>Meses 4–9</b></td><td>Industrialización etapa 2 y despliegue de GEX</td><td>Pellet y compost en venta; logística sin viajes vacíos</td></tr>
+        <tr><td><b>Meses 10–15</b></td><td>Producción final, Sello Circular y re-inyección</td><td>Primer producto terminado vuelto al municipio; 10+ Sellos activos</td></tr>
+        <tr><td><b>Meses 16–18</b></td><td>Densificación regional</td><td>Red multi-municipio rentable y replicable a nueva provincia</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 16 · FINANZAS -->
+  <section class="slide dark">
+    <span class="num">16 / 18</span>
+    <div class="eyebrow">La economía del modelo</div>
+    <h2 class="wide">Ganamos alto desde el día cero: la materia prima nos cuesta cero.</h2>
+    <p class="body">Nuestro insumo es un residuo que hoy alguien paga por enterrar. El costo de materia prima es cero, así que el margen es altísimo desde el primer kilo y la ganancia es fuerte desde el año uno. La inversión es un crédito de USD 3M que se repaga con una fracción de esa ganancia.</p>
+    <div class="grid g3" style="margin-top:1rem">
+      <div class="stat"><span class="big">$0</span><span class="lbl">Costo de la materia prima: es residuo retirado del circuito</span></div>
+      <div class="stat"><span class="big">$3–6 M</span><span class="lbl">Ganancia anual desde el primer año</span></div>
+      <div class="stat"><span class="big">30%</span><span class="lbl">de la ganancia paga la cuota del crédito (USD 1 M/año)</span></div>
+    </div>
+    <table style="margin-top:1rem">
+      <thead><tr><th>USD</th><th>Año 1</th><th>Año 2</th><th>Año 3</th></tr></thead>
+      <tbody>
+        <tr><td><b>Ganancia anual</b></td><td class="pos">$3,0 M</td><td class="pos">$4,5 M</td><td class="pos">$6,0 M</td></tr>
+        <tr><td><b>Cuota del crédito (1 M/año)</b></td><td>−$1,0 M</td><td>−$1,0 M</td><td>−$1,0 M</td></tr>
+        <tr><td><b>Ganancia neta</b></td><td class="pos">$2,0 M</td><td class="pos">$3,5 M</td><td class="pos">$5,0 M</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Cifras ilustrativas en USD. El crédito de USD 3M se repaga en ~3 años con la cuota anual de USD 1M (≈30% de la ganancia).</p>
+  </section>
+
+  <!-- DISTRIBUCIÓN DE LA INVERSIÓN -->
+  <section class="slide">
+    <span class="num"></span>
+    <div class="eyebrow">Distribución de la inversión · USD 3M</div>
+    <h2 class="wide">A dónde va cada dólar del crédito.</h2>
+    <div class="grid g3" style="margin-top:.6rem">
+      <div class="stat"><span class="big">$0,6 M</span><span class="lbl">Galpones de acopio y procesamiento</span></div>
+      <div class="stat"><span class="big">$0,5 M</span><span class="lbl">Infraestructura de nodos: prensas, cintas, picadoras, lavadoras</span></div>
+      <div class="stat"><span class="big">$0,7 M</span><span class="lbl">Máquinas de industrialización: extrusoras, soplado e inyección</span></div>
+      <div class="stat"><span class="big">$0,5 M</span><span class="lbl">Galpones GEX en parques industriales</span></div>
+      <div class="stat"><span class="big">$0,4 M</span><span class="lbl">Desarrolladores y plataforma de trazabilidad</span></div>
+      <div class="stat"><span class="big">$0,3 M</span><span class="lbl">Marketing, Sello Circular y B2B (community managers y reviews)</span></div>
+    </div>
+    <p class="note">Total USD 3,0 M. Es infraestructura productiva que queda: galpones, máquinas y plataforma no se consumen, se amortizan.</p>
+  </section>
+
+  <!-- 17 · CURVA INVERSIÓN vs GANANCIA -->
+  <section class="slide brand">
+    <span class="num"></span>
+    <div class="eyebrow">Inversión y ganancia</div>
+    <h2 class="wide">La inversión se despliega de una vez; la ganancia la supera ya en el año 1.</h2>
+    <div class="two-col" style="grid-template-columns:1.25fr 1fr;margin-top:.4rem">
+      <svg viewBox="0 0 620 300" width="100%" style="max-width:680px;height:auto" font-family="Montserrat,sans-serif">
+        <line x1="60" y1="260" x2="600" y2="260" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+        <line x1="60" y1="40" x2="60" y2="260" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+        <g fill="rgba(255,255,255,.7)" font-size="13" font-weight="700" text-anchor="middle">
+          <text x="60" y="282">Año 0</text>
+          <text x="240" y="282">Año 1</text>
+          <text x="420" y="282">Año 2</text>
+          <text x="600" y="282">Año 3</text>
+        </g>
+        <polyline points="60,260 130,213 600,213" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="60,260 240,213 420,142 600,48" fill="none" stroke="#aef25a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="240" cy="213" r="6" fill="#aef25a" stroke="#0c2412" stroke-width="2"/>
+        <text x="268" y="203" fill="#aef25a" font-size="12" font-weight="800" text-anchor="middle">repago ~año 1</text>
+        <g font-size="13" font-weight="700">
+          <rect x="80" y="48" width="22" height="4" rx="2" fill="rgba(255,255,255,.9)"/>
+          <text x="110" y="53" fill="rgba(255,255,255,.85)">Crédito USD 3M (inversión)</text>
+          <rect x="80" y="70" width="22" height="4" rx="2" fill="#aef25a"/>
+          <text x="110" y="75" fill="#aef25a">Ganancia acumulada</text>
+        </g>
+      </svg>
+      <p class="lead" style="color:#d8ecce">El crédito de USD 3M se despliega de entrada en galpones, máquinas e infraestructura, y queda fijo. Como la materia prima cuesta cero, la ganancia es alta desde el año uno (USD 3M+) y <strong style="color:var(--eco)">supera la inversión hacia el año 1</strong>: ahí el crédito ya está repagado. El 30% de la ganancia cubre con holgura la cuota anual de USD 1M.</p>
+    </div>
+  </section>
+
+  <!-- 18 · CIERRE -->
+  <section class="slide dark" style="text-align:center;align-items:center">
+    <span class="num">18 / 18</span>
+    <img src="assets/logo.png" alt="Norte Circular" style="width:min(210px,38vw);margin-bottom:1.4rem;filter:drop-shadow(0 12px 30px rgba(0,0,0,.5))">
+    <h2 style="margin:0 auto .6rem">Que el valor del residuo <span class="hl">quede en el Norte</span>.</h2>
+    <p class="lead" style="margin:0 auto">Una red circular, trazable e integrada, lista para escalar por todo el Norte Grande.</p>
+    <p style="margin-top:2rem;font-weight:800;letter-spacing:.04em">Norte Circular · Cooperativa de economía circular</p>
+  </section>
+
+</div>
+
+<div class="brandmark"><img src="assets/logo.png" alt="NC"> NORTE CIRSULAR</div>
+<div class="nav">
+  <button onclick="go(-1)" aria-label="Anterior">‹</button>
+  <button onclick="go(1)" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+  const deck=document.getElementById('deck');
+  const slides=[...document.querySelectorAll('.slide')];
+  slides.forEach((s,i)=>{const n=s.querySelector('.num');if(n)n.textContent=String(i+1).padStart(2,'0')+' / '+slides.length});
+  const bar=document.getElementById('bar');
+  function current(){return Math.round(deck.scrollTop/window.innerHeight)}
+  function go(d){const n=Math.max(0,Math.min(slides.length-1,current()+d));slides[n].scrollIntoView()}
+  deck.addEventListener('scroll',()=>{bar.style.width=(deck.scrollTop/(deck.scrollHeight-window.innerHeight)*100)+'%'});
+  document.addEventListener('keydown',e=>{
+    if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+    if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  });
+</script>
+</body>
+</html>

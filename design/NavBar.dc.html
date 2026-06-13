@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .nc-burger { display: none; }
+    @media (max-width: 880px) {
+      .nc-nav-links { display: none !important; }
+      .nc-cta-desktop { display: none !important; }
+      .nc-burger { display: flex !important; }
+    }
+    @media (min-width: 881px) {
+      .nc-mobile-menu { display: none !important; }
+    }
+  </style>
+</helmet>
+<header ref="{{ headerRef }}" style="position: sticky; top: 0; z-index: 100; width: 100%; background: rgba(255,255,255,0.92); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid #ECEFF3; transition: box-shadow .25s ease;">
+  <nav style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+    <a href="Home.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+      <span style="width: 46px; height: 46px; border-radius: 13px; background: linear-gradient(135deg, #99CC00 0%, #2E7D32 48%, #0D47A1 100%); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(13,71,161,.22); flex: none;">
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; color: #fff; letter-spacing: -.5px;">NC</span>
+      </span>
+      <span style="display: flex; flex-direction: column; line-height: 1;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 3.5px; color: #2E7D32; font-weight: 700;">COOPERATIVA</span>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -.3px; color: #0D47A1; margin-top: 3px;">NORTE CIRCULAR</span>
+      </span>
+    </a>
+
+    <div style="display: flex; align-items: center; gap: 6px;" class="nc-nav-links">
+      <a data-key="inicio" href="Home.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px; color: #46535F; text-decoration: none; padding: 9px 14px; border-radius: 9px; transition: color .18s, background .18s;" style-hover="background: #F2F5EF; color: #0D47A1;">Inicio</a>
+      <a data-key="rsu" href="Servicios-RSU.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px; color: #46535F; text-decoration: none; padding: 9px 14px; border-radius: 9px; transition: color .18s, background .18s;" style-hover="background: #F2F5EF; color: #0D47A1;">Servicios RSU</a>
+      <a data-key="agro" href="Agropecuario.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px; color: #46535F; text-decoration: none; padding: 9px 14px; border-radius: 9px; transition: color .18s, background .18s;" style-hover="background: #F2F5EF; color: #0D47A1;">Agropecuario</a>
+      <a data-key="impacto" href="Impacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px; color: #46535F; text-decoration: none; padding: 9px 14px; border-radius: 9px; transition: color .18s, background .18s;" style-hover="background: #F2F5EF; color: #0D47A1;">Impacto</a>
+      <a data-key="nosotros" href="Home.dc.html#nosotros" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 14.5px; color: #46535F; text-decoration: none; padding: 9px 14px; border-radius: 9px; transition: color .18s, background .18s;" style-hover="background: #F2F5EF; color: #0D47A1;">Nosotros</a>
+    </div>
+
+    <a class="nc-cta-desktop" href="Contacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 14.5px; color: #0D2A5C; text-decoration: none; background: #99CC00; padding: 11px 22px; border-radius: 999px; box-shadow: 0 6px 16px rgba(153,204,0,.32); transition: transform .18s, box-shadow .18s; white-space: nowrap;" style-hover="transform: translateY(-1px); box-shadow: 0 10px 22px rgba(153,204,0,.42);">Sumate</a>
+
+    <button class="nc-burger" onClick="{{ toggleMenu }}" aria-label="Abrir menú" style="display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 8px; width: 42px; height: 42px; align-items: center; justify-content: center;">
+      <span style="width: 22px; height: 2.5px; border-radius: 2px; background: #0A2750;"></span>
+      <span style="width: 22px; height: 2.5px; border-radius: 2px; background: #0A2750;"></span>
+      <span style="width: 22px; height: 2.5px; border-radius: 2px; background: #0A2750;"></span>
+    </button>
+  </nav>
+
+  <div class="nc-mobile-menu" style="{{ mobileMenuStyle }}">
+    <a href="Home.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; color: #233642; text-decoration: none; padding: 13px 6px; border-bottom: 1px solid #F0F2F4;">Inicio</a>
+    <a href="Servicios-RSU.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; color: #233642; text-decoration: none; padding: 13px 6px; border-bottom: 1px solid #F0F2F4;">Servicios RSU</a>
+    <a href="Agropecuario.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; color: #233642; text-decoration: none; padding: 13px 6px; border-bottom: 1px solid #F0F2F4;">Agropecuario</a>
+    <a href="Impacto.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; color: #233642; text-decoration: none; padding: 13px 6px; border-bottom: 1px solid #F0F2F4;">Impacto</a>
+    <a href="Home.dc.html#nosotros" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 16px; color: #233642; text-decoration: none; padding: 13px 6px; border-bottom: 1px solid #F0F2F4;">Nosotros</a>
+    <a href="Contacto.dc.html" onClick="{{ closeMenu }}" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #0A2750; text-decoration: none; background: #99CC00; padding: 14px; border-radius: 12px; text-align: center; margin-top: 10px;">Sumate</a>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1240, &quot;height&quot;: 80}, &quot;active&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;inicio&quot;, &quot;rsu&quot;, &quot;agro&quot;, &quot;impacto&quot;, &quot;nosotros&quot;, &quot;contacto&quot;], &quot;default&quot;: &quot;inicio&quot;}}">
+class Component extends DCLogic {
+  state = { scrolled: false, menuOpen: false };
+  componentDidMount() {
+    const el = this._headerEl;
+    const active = this.props.active || 'inicio';
+    if (el) {
+      el.querySelectorAll('a[data-key]').forEach(a => {
+        if (a.getAttribute('data-key') === active) {
+          a.style.color = '#0D47A1';
+          a.style.background = '#EEF4E6';
+        }
+      });
+    }
+    this._onScroll = () => {
+      const s = window.scrollY > 16;
+      if (s !== this.state.scrolled) {
+        this.setState({ scrolled: s });
+        if (el) el.style.boxShadow = s ? '0 10px 30px rgba(13,42,92,.10)' : 'none';
+      }
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    document.addEventListener('scroll', this._onScroll, { passive: true, capture: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    if (this._onScroll) {
+      window.removeEventListener('scroll', this._onScroll);
+      document.removeEventListener('scroll', this._onScroll, { capture: true });
+    }
+  }
+  renderVals() {
+    const open = this.state.menuOpen;
+    return {
+      headerRef: (el) => { this._headerEl = el; },
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      mobileMenuStyle: {
+        display: open ? 'flex' : 'none',
+        flexDirection: 'column',
+        position: 'absolute',
+        top: '100%',
+        left: 0,
+        right: 0,
+        background: '#fff',
+        borderBottom: '1px solid #ECEFF3',
+        boxShadow: '0 18px 36px rgba(13,42,92,.12)',
+        padding: '14px 24px 22px',
+        gap: '2px'
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    [data-reveal] { opacity: 0; transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); }
+    [data-reveal="up"] { transform: translateY(30px); }
+    [data-reveal="left"] { transform: translateX(-30px); }
+    [data-reveal="right"] { transform: translateX(30px); }
+    [data-reveal].nc-in { opacity: 1 !important; transform: none !important; }
+    @keyframes ncFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+    @keyframes ncBob { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(7px); opacity: 1; } }
+      @media (max-width: 980px) {
+      [style*="repeat(6, 1fr)"] { grid-template-columns: repeat(3, 1fr) !important; }
+      [style*="repeat(5, 1fr)"] { grid-template-columns: repeat(3, 1fr) !important; }
+      [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+      [style*="repeat(3, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+      [style*="grid-template-columns: 1fr 1fr"],
+      [style*="grid-template-columns: 0.85fr 1fr"],
+      [style*="grid-template-columns: 0.9fr 1.1fr"],
+      [style*="grid-template-columns: 1.3fr 0.85fr"] { grid-template-columns: 1fr !important; }
+      h1 { font-size: 40px !important; }
+    }
+    @media (max-width: 620px) {
+      [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+      [style*="max-width: 1240px"] { padding-left: 22px !important; padding-right: 22px !important; }
+      [style*="padding: 104px 32px"], [style*="padding: 100px 32px"], [style*="padding: 96px 32px"] { padding-top: 58px !important; padding-bottom: 58px !important; }
+      h1 { font-size: 31px !important; line-height: 1.14 !important; }
+      h2 { font-size: 27px !important; line-height: 1.16 !important; }
+      [style*="width: 280px"] { max-width: 86vw !important; }
+    }
+  </style>
+</helmet>
+<div ref="{{ rootRef }}" style="font-family: 'Manrope', sans-serif; background: #FAFAFA; color: #16242E; overflow-x: hidden;" data-screen-label="Home">
+
+  <dc-import name="NavBar" active="inicio" hint-size="100%,76px"></dc-import>
+
+  <!-- ===================== HERO ===================== -->
+  <section style="position: relative; min-height: 660px; display: flex; align-items: center; overflow: hidden;">
+    <div style="position: absolute; inset: 0; background: repeating-linear-gradient(125deg, #D7E0DA 0 16px, #E2E9E3 16px 32px);"></div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(100deg, rgba(8,33,68,.93) 0%, rgba(10,42,92,.78) 42%, rgba(12,60,90,.42) 78%, rgba(46,125,50,.18) 100%);"></div>
+    <div style="position: absolute; top: 90px; right: 26px; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: .5px; color: rgba(255,255,255,.78); background: rgba(8,33,68,.45); border: 1px solid rgba(255,255,255,.22); padding: 7px 13px; border-radius: 999px; backdrop-filter: blur(4px);">FOTO · centro de acopio / campo productivo</div>
+
+    <div style="position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 70px 32px; width: 100%;">
+      <div style="max-width: 700px;">
+        <div data-reveal="up" style="display: inline-flex; align-items: center; gap: 9px; background: rgba(153,204,0,.16); border: 1px solid rgba(153,204,0,.45); padding: 7px 15px; border-radius: 999px; margin-bottom: 26px;">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: #99CC00; box-shadow: 0 0 10px #99CC00;"></span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #BEE36A; text-transform: uppercase;">Economía circular · Norte Grande</span>
+        </div>
+        <h1 data-reveal="up" data-reveal-delay="80" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 60px; line-height: 1.04; letter-spacing: -1.5px; color: #fff; margin: 0 0 22px; text-wrap: balance;">Transformando residuos en <span style="background: linear-gradient(120deg, #BEE36A 0%, #99CC00 60%); -webkit-background-clip: text; background-clip: text; color: transparent;">recursos</span> para el Norte Grande.</h1>
+        <p data-reveal="up" data-reveal-delay="160" style="font-size: 19px; line-height: 1.6; color: #D6E2F0; max-width: 560px; margin: 0 0 36px;">Gestión integral de residuos sólidos urbanos y desarrollo agropecuario. Cerramos el ciclo: lo que para una ciudad es residuo, para el campo es nutriente.</p>
+        <div data-reveal="up" data-reveal-delay="240" style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a href="Servicios-RSU.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #0A2750; background: #99CC00; padding: 16px 30px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 28px rgba(153,204,0,.4); transition: transform .18s, box-shadow .18s;" style-hover="transform: translateY(-2px); box-shadow: 0 16px 36px rgba(153,204,0,.5);">Conocé los servicios</a>
+          <a href="Home.dc.html#comunidad" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #fff; background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.5); padding: 14.5px 28px; border-radius: 999px; text-decoration: none; transition: background .18s, border-color .18s;" style-hover="background: rgba(255,255,255,.16); border-color: #fff;">Sumate a la comunidad</a>
+        </div>
+
+        <div data-reveal="up" data-reveal-delay="340" style="display: flex; gap: 40px; margin-top: 54px; flex-wrap: wrap;">
+          <div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; color: #99CC00; line-height: 1;"><span data-count="2450" data-fmt="es">0</span> t</div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11.5px; letter-spacing: 1px; color: #AFC2DA; text-transform: uppercase; margin-top: 6px;">Recuperadas / año</div>
+          </div>
+          <div style="width: 1px; background: rgba(255,255,255,.18);"></div>
+          <div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; color: #fff; line-height: 1;"><span data-count="14">0</span></div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11.5px; letter-spacing: 1px; color: #AFC2DA; text-transform: uppercase; margin-top: 6px;">Municipios aliados</div>
+          </div>
+          <div style="width: 1px; background: rgba(255,255,255,.18);"></div>
+          <div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; color: #fff; line-height: 1;"><span data-count="850">0</span></div>
+            <div style="font-family: 'Space Mono', monospace; font-size: 11.5px; letter-spacing: 1px; color: #AFC2DA; text-transform: uppercase; margin-top: 6px;">Productores</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 7px; z-index: 2;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 2px; color: rgba(255,255,255,.6);">SCROLL</span>
+      <span style="width: 7px; height: 7px; border-right: 2px solid rgba(255,255,255,.7); border-bottom: 2px solid rgba(255,255,255,.7); transform: rotate(45deg); animation: ncBob 1.8s ease-in-out infinite;"></span>
+    </div>
+  </section>
+
+  <!-- ===================== TRUST STRIP ===================== -->
+  <div style="background: #fff; border-bottom: 1px solid #ECEFF3;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #8A97A2; text-transform: uppercase;">Al servicio de municipios y productores del Norte Grande</span>
+      <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #B3BCC4; border: 1px dashed #D3DAE0; padding: 9px 16px; border-radius: 8px;">LOGO MUNICIPIO</span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #B3BCC4; border: 1px dashed #D3DAE0; padding: 9px 16px; border-radius: 8px;">LOGO MUNICIPIO</span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #B3BCC4; border: 1px dashed #D3DAE0; padding: 9px 16px; border-radius: 8px;">CÁMARA AGRO</span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #B3BCC4; border: 1px dashed #D3DAE0; padding: 9px 16px; border-radius: 8px;">COOPERATIVA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CONCEPTO / NOSOTROS ===================== -->
+  <section id="nosotros" style="max-width: 1240px; margin: 0 auto; padding: 104px 32px;">
+    <div data-reveal="up" style="text-align: center; max-width: 720px; margin: 0 auto 60px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Nuestro concepto</span>
+      <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.1; letter-spacing: -1px; color: #0A2750; margin: 16px 0 18px;">Una identidad que nace de tres pilares</h2>
+      <p style="font-size: 17.5px; line-height: 1.6; color: #5A6B78; margin: 0;">No gestionamos basura: activamos un sistema donde el territorio, el ciclo de los materiales y la comunidad trabajan juntos.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;">
+      <div data-reveal="up" data-reveal-delay="0" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 22px; padding: 34px 30px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.09);">
+        <div style="width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(135deg, #0D47A1, #1565C0); display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+          <span style="width: 22px; height: 22px; border: 3px solid #fff; border-radius: 5px;"></span>
+        </div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #0A2750; margin: 0 0 10px;">El Norte Grande</h3>
+        <p style="font-size: 15.5px; line-height: 1.62; color: #5A6B78; margin: 0;">Escala regional y compromiso con el territorio. Pensamos el desarrollo socio-productivo del norte argentino como un solo sistema.</p>
+      </div>
+      <div data-reveal="up" data-reveal-delay="100" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 22px; padding: 34px 30px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.09);">
+        <div style="width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(135deg, #2E7D32, #99CC00); display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
+          <span style="width: 24px; height: 24px; border: 3px solid #fff; border-radius: 50%; border-right-color: transparent; transform: rotate(-45deg);"></span>
+        </div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #0A2750; margin: 0 0 10px;">Economía circular</h3>
+        <p style="font-size: 15.5px; line-height: 1.62; color: #5A6B78; margin: 0;">El ciclo infinito donde el residuo no es el final, sino el principio de un nuevo recurso: compost, material recuperado y energía para el agro.</p>
+      </div>
+      <div data-reveal="up" data-reveal-delay="200" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 22px; padding: 34px 30px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.09);">
+        <div style="width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(135deg, #1565C0, #2E7D32); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; gap: 4px;">
+          <span style="width: 13px; height: 13px; border-radius: 50%; background: #fff;"></span>
+          <span style="width: 17px; height: 17px; border-radius: 50%; background: rgba(255,255,255,.55);"></span>
+        </div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; color: #0A2750; margin: 0 0 10px;">Cercanía y comunidad</h3>
+        <p style="font-size: 15.5px; line-height: 1.62; color: #5A6B78; margin: 0;">Sacamos la gestión de residuos del plano frío y burocrático y la acercamos a escuelas, productores y vecinos de forma cercana y participativa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICIOS ===================== -->
+  <section id="servicios" style="background: #fff; border-top: 1px solid #ECEFF3; border-bottom: 1px solid #ECEFF3;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 100px 32px;">
+      <div data-reveal="up" style="margin-bottom: 56px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Qué hacemos</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.1; letter-spacing: -1px; color: #0A2750; margin: 16px 0 0; max-width: 620px;">Dos servicios, un mismo ciclo</h2>
+      </div>
+
+      <!-- RSU -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 64px;">
+        <div data-reveal="left" style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, #E3E8EC 0 14px, #EDF1F4 14px 28px); display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #7C8A96; background: #fff; padding: 9px 16px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.06);">FOTO · planta de tratamiento RSU</span>
+        </div>
+        <div data-reveal="right">
+          <div style="display: inline-flex; align-items: center; gap: 9px; background: #EBF1FB; padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;">
+            <span style="width: 16px; height: 16px; border: 2.5px solid #0D47A1; border-radius: 4px;"></span>
+            <span style="font-family: 'Space Mono', monospace; font-size: 11.5px; letter-spacing: 1.5px; color: #0D47A1; text-transform: uppercase;">Municipios</span>
+          </div>
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; color: #0A2750; margin: 0 0 14px;">Servicios RSU</h3>
+          <p style="font-size: 16.5px; line-height: 1.62; color: #5A6B78; margin: 0 0 22px;">Gestión integral de residuos sólidos urbanos para gobiernos locales: recolección, clasificación, tratamiento y valorización con tecnología e infraestructura propias.</p>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px;">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #38474F;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #99CC00; flex: none;"></span>Recolección diferenciada y logística regional</div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #38474F;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #99CC00; flex: none;"></span>Plantas de clasificación y valorización</div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #38474F;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #99CC00; flex: none;"></span>Trazabilidad y reportes de impacto</div>
+          </div>
+          <a href="Servicios-RSU.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15.5px; color: #0D47A1; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;" style-hover="gap: 12px;">Ver servicios para municipios <span style="font-size: 18px;">→</span></a>
+        </div>
+      </div>
+
+      <!-- AGRO -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+        <div data-reveal="left" style="order: 2;">
+          <div style="display: inline-flex; align-items: center; gap: 9px; background: #ECF6EC; padding: 7px 14px; border-radius: 999px; margin-bottom: 18px;">
+            <span style="width: 15px; height: 15px; border: 2.5px solid #2E7D32; border-radius: 50%; border-right-color: transparent; transform: rotate(-45deg);"></span>
+            <span style="font-family: 'Space Mono', monospace; font-size: 11.5px; letter-spacing: 1.5px; color: #2E7D32; text-transform: uppercase;">Productores</span>
+          </div>
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; color: #0A2750; margin: 0 0 14px;">Desarrollo agropecuario</h3>
+          <p style="font-size: 16.5px; line-height: 1.62; color: #5A6B78; margin: 0 0 22px;">Cerramos el ciclo devolviendo nutrientes a la tierra. Producimos y comercializamos enmiendas orgánicas y compost de calidad, más servicios de campo para el productor del Norte Grande.</p>
+          <div style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px;">
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #38474F;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2E7D32; flex: none;"></span>Compost y enmiendas orgánicas certificadas</div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #38474F;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2E7D32; flex: none;"></span>Asesoría y servicios de aplicación en campo</div>
+            <div style="display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: #38474F;"><span style="width: 7px; height: 7px; border-radius: 50%; background: #2E7D32; flex: none;"></span>Mejora de suelos y rendimiento sostenible</div>
+          </div>
+          <a href="Agropecuario.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15.5px; color: #2E7D32; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;" style-hover="gap: 12px;">Ver desarrollo agropecuario <span style="font-size: 18px;">→</span></a>
+        </div>
+        <div data-reveal="right" style="order: 1; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, #DFE8DC 0 14px, #E9F0E6 14px 28px); display: flex; align-items: center; justify-content: center;">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #7C8A96; background: #fff; padding: 9px 16px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.06);">FOTO · compost / campo productivo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CICLO ===================== -->
+  <section style="background: linear-gradient(180deg, #F3F7EE 0%, #FAFAFA 100%);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 100px 32px;">
+      <div data-reveal="up" style="text-align: center; max-width: 680px; margin: 0 auto 58px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">El ciclo</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.1; letter-spacing: -1px; color: #0A2750; margin: 16px 0 0;">Donde el residuo es el principio</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; align-items: stretch;">
+        <div data-reveal="up" data-reveal-delay="0" style="background: #fff; border: 1px solid #E7EDE2; border-radius: 18px; padding: 26px 20px; text-align: center;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #99CC00; font-weight: 700; margin-bottom: 12px;">01</div>
+          <div style="width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 12px; background: #EBF1FB; display: flex; align-items: center; justify-content: center;"><span style="width: 16px; height: 16px; border: 2.5px solid #0D47A1; border-radius: 4px;"></span></div>
+          <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #0A2750; margin: 0 0 6px;">Recolección</h4>
+          <p style="font-size: 13px; line-height: 1.5; color: #6B7A85; margin: 0;">Retiro diferenciado en municipios y origen.</p>
+        </div>
+        <div data-reveal="up" data-reveal-delay="80" style="background: #fff; border: 1px solid #E7EDE2; border-radius: 18px; padding: 26px 20px; text-align: center;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #99CC00; font-weight: 700; margin-bottom: 12px;">02</div>
+          <div style="width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 12px; background: #EBF1FB; display: flex; align-items: center; justify-content: center;"><span style="width: 18px; height: 18px; border: 2.5px solid #0D47A1;"></span></div>
+          <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #0A2750; margin: 0 0 6px;">Clasificación</h4>
+          <p style="font-size: 13px; line-height: 1.5; color: #6B7A85; margin: 0;">Separación y valorización de materiales.</p>
+        </div>
+        <div data-reveal="up" data-reveal-delay="160" style="background: #fff; border: 1px solid #E7EDE2; border-radius: 18px; padding: 26px 20px; text-align: center;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #99CC00; font-weight: 700; margin-bottom: 12px;">03</div>
+          <div style="width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 12px; background: #ECF6EC; display: flex; align-items: center; justify-content: center;"><span style="width: 18px; height: 18px; border: 2.5px solid #2E7D32; border-radius: 50%; border-right-color: transparent; transform: rotate(-45deg);"></span></div>
+          <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #0A2750; margin: 0 0 6px;">Tratamiento</h4>
+          <p style="font-size: 13px; line-height: 1.5; color: #6B7A85; margin: 0;">Compostaje y recuperación de recursos.</p>
+        </div>
+        <div data-reveal="up" data-reveal-delay="240" style="background: #fff; border: 1px solid #E7EDE2; border-radius: 18px; padding: 26px 20px; text-align: center;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #99CC00; font-weight: 700; margin-bottom: 12px;">04</div>
+          <div style="width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 12px; background: #ECF6EC; display: flex; align-items: center; justify-content: center;"><span style="width: 13px; height: 18px; border-radius: 0 0 50% 50%; background: #2E7D32;"></span></div>
+          <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #0A2750; margin: 0 0 6px;">Nuevo recurso</h4>
+          <p style="font-size: 13px; line-height: 1.5; color: #6B7A85; margin: 0;">Compost y enmiendas listas para el agro.</p>
+        </div>
+        <div data-reveal="up" data-reveal-delay="320" style="background: linear-gradient(150deg, #2E7D32, #1565C0); border-radius: 18px; padding: 26px 20px; text-align: center;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 12px; color: #BEE36A; font-weight: 700; margin-bottom: 12px;">05</div>
+          <div style="width: 44px; height: 44px; margin: 0 auto 14px; border-radius: 12px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center;"><span style="width: 18px; height: 18px; border: 2.5px solid #fff; border-radius: 50%; border-top-color: transparent; transform: rotate(45deg);"></span></div>
+          <h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #fff; margin: 0 0 6px;">De vuelta a la tierra</h4>
+          <p style="font-size: 13px; line-height: 1.5; color: #D6E2F0; margin: 0;">El campo nutre y el ciclo recomienza.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IMPACTO ===================== -->
+  <section id="impacto" style="background: #0A2750; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -120px; right: -80px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(153,204,0,.18), transparent 70%);"></div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; position: relative; z-index: 2;">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 52px;">
+        <div data-reveal="up">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #99CC00; text-transform: uppercase;">Nuestro impacto</span>
+          <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.1; letter-spacing: -1px; color: #fff; margin: 16px 0 0; max-width: 560px;">Resultados que vuelven al territorio</h2>
+        </div>
+        <a data-reveal="up" href="Impacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15.5px; color: #0A2750; background: #99CC00; padding: 13px 24px; border-radius: 999px; text-decoration: none; transition: transform .18s;" style-hover="transform: translateY(-2px);">Ver informe de impacto</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+        <div data-reveal="up" data-count="2450000" data-fmt="es" style="background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 34px 28px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #99CC00; line-height: 1;">0</div>
+          <div style="font-family: 'Manrope', sans-serif; font-size: 14.5px; color: #AFC2DA; margin-top: 10px;">Kilos recuperados</div>
+        </div>
+        <div data-reveal="up" data-reveal-delay="100" data-count="1200" data-fmt="es" style="background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 34px 28px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #fff; line-height: 1;">0</div>
+          <div style="font-family: 'Manrope', sans-serif; font-size: 14.5px; color: #AFC2DA; margin-top: 10px;">Toneladas de compost</div>
+        </div>
+        <div data-reveal="up" data-reveal-delay="200" data-count="14" style="background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 34px 28px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #fff; line-height: 1;">0</div>
+          <div style="font-family: 'Manrope', sans-serif; font-size: 14.5px; color: #AFC2DA; margin-top: 10px;">Municipios aliados</div>
+        </div>
+        <div data-reveal="up" data-reveal-delay="300" data-count="9800" data-fmt="es" style="background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 34px 28px;">
+          <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; color: #fff; line-height: 1;">0</div>
+          <div style="font-family: 'Manrope', sans-serif; font-size: 14.5px; color: #AFC2DA; margin-top: 10px;">Familias que reciclan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMUNIDAD / GAMIFICACIÓN ===================== -->
+  <section id="comunidad" style="max-width: 1240px; margin: 0 auto; padding: 104px 32px;">
+    <div style="display: grid; grid-template-columns: 0.85fr 1fr; gap: 64px; align-items: center;">
+      <div data-reveal="left" style="position: relative; display: flex; justify-content: center;">
+        <div style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, rgba(153,204,0,.16), transparent 65%);"></div>
+        <div style="position: relative; width: 280px; background: #fff; border-radius: 36px; border: 1px solid #ECEFF3; box-shadow: 0 30px 70px rgba(10,39,80,.16); padding: 16px 14px 22px; animation: ncFloat 5s ease-in-out infinite;">
+          <div style="height: 6px; width: 80px; background: #E7EDE2; border-radius: 999px; margin: 6px auto 16px;"></div>
+          <div style="background: linear-gradient(150deg, #2E7D32, #1565C0); border-radius: 22px; padding: 20px; color: #fff; margin-bottom: 12px;">
+            <div style="font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; color: rgba(255,255,255,.7);">KILOS RECUPERADOS</div>
+            <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; margin-top: 4px;">128 kg</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,.8); margin-top: 2px;">+12% este mes</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+            <div style="background: #F3F7EE; border-radius: 16px; padding: 14px;">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #2E7D32;">1.240</div>
+              <div style="font-size: 11px; color: #6B7A85;">Puntos</div>
+            </div>
+            <div style="background: #EBF1FB; border-radius: 16px; padding: 14px;">
+              <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #0D47A1;">Mar</div>
+              <div style="font-size: 11px; color: #6B7A85;">Próximo retiro</div>
+            </div>
+          </div>
+          <div style="background: #fff; border: 1px solid #ECEFF3; border-radius: 16px; padding: 13px 14px; display: flex; align-items: center; gap: 11px;">
+            <span style="width: 34px; height: 34px; border-radius: 10px; background: #99CC00; flex: none;"></span>
+            <div>
+              <div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 13.5px; color: #0A2750;">Programá tu retiro</div>
+              <div style="font-size: 11.5px; color: #8A97A2;">Cronograma local</div>
+            </div>
+          </div>
+        </div>
+        <span style="position: absolute; bottom: 6px; font-family: 'Space Mono', monospace; font-size: 10.5px; color: #B3BCC4;">mockup · app comunidad</span>
+      </div>
+
+      <div data-reveal="right">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Comunidad</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.12; letter-spacing: -1px; color: #0A2750; margin: 16px 0 18px;">Reciclá, sumá puntos y transformá tu barrio</h2>
+        <p style="font-size: 17px; line-height: 1.62; color: #5A6B78; margin: 0 0 30px; max-width: 480px;">Nuestra app saca la gestión de residuos del plano burocrático: programás retiros, ves los kilos que recuperás y ganás beneficios por separar bien en origen. Ideal para vecinos, escuelas y clubes de la región.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; margin-bottom: 32px;">
+          <div style="display: flex; gap: 13px; align-items: flex-start;">
+            <span style="width: 38px; height: 38px; border-radius: 11px; background: #EBF1FB; display: flex; align-items: center; justify-content: center; flex: none;"><span style="width: 14px; height: 14px; border: 2.5px solid #0D47A1; border-radius: 4px;"></span></span>
+            <div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15.5px; color: #0A2750;">Cronograma de retiros</div><div style="font-size: 13.5px; color: #6B7A85; line-height: 1.5;">Sabé cuándo pasa la recolección en tu zona.</div></div>
+          </div>
+          <div style="display: flex; gap: 13px; align-items: flex-start;">
+            <span style="width: 38px; height: 38px; border-radius: 11px; background: #ECF6EC; display: flex; align-items: center; justify-content: center; flex: none;"><span style="width: 15px; height: 15px; border: 2.5px solid #2E7D32; border-radius: 50%;"></span></span>
+            <div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15.5px; color: #0A2750;">Kilos e impacto</div><div style="font-size: 13.5px; color: #6B7A85; line-height: 1.5;">Visualizá tu aporte ambiental real.</div></div>
+          </div>
+          <div style="display: flex; gap: 13px; align-items: flex-start;">
+            <span style="width: 38px; height: 38px; border-radius: 11px; background: #F3F7EE; display: flex; align-items: center; justify-content: center; flex: none;"><span style="width: 15px; height: 15px; border-radius: 50%; background: #99CC00;"></span></span>
+            <div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15.5px; color: #0A2750;">Puntos y recompensas</div><div style="font-size: 13.5px; color: #6B7A85; line-height: 1.5;">Beneficios por separar bien en origen.</div></div>
+          </div>
+          <div style="display: flex; gap: 13px; align-items: flex-start;">
+            <span style="width: 38px; height: 38px; border-radius: 11px; background: #EBF1FB; display: flex; align-items: center; justify-content: center; flex: none;"><span style="width: 15px; height: 15px; border-radius: 50%; background: #0D47A1;"></span><span style="width: 15px; height: 15px; border-radius: 50%; background: #2E7D32; margin-left: -6px;"></span></span>
+            <div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15.5px; color: #0A2750;">Escuelas y clubes</div><div style="font-size: 13.5px; color: #6B7A85; line-height: 1.5;">Campañas educativas para la región.</div></div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #7C8A96; border: 1px dashed #D3DAE0; padding: 11px 18px; border-radius: 10px;">▸ App Store</span>
+          <span style="font-family: 'Space Mono', monospace; font-size: 12px; color: #7C8A96; border: 1px dashed #D3DAE0; padding: 11px 18px; border-radius: 10px;">▸ Google Play</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LICITACIONES ===================== -->
+  <section id="licitaciones" style="background: #fff; border-top: 1px solid #ECEFF3;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 100px 32px;">
+      <div data-reveal="up" style="text-align: center; max-width: 640px; margin: 0 auto 52px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Licitaciones y alianzas</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 42px; line-height: 1.1; letter-spacing: -1px; color: #0A2750; margin: 16px 0 0;">Trabajemos juntos</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 26px;">
+        <div data-reveal="left" style="border-radius: 22px; padding: 40px 36px; background: linear-gradient(150deg, #0D47A1, #0A2750); color: #fff;">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; margin-bottom: 22px;"><span style="width: 20px; height: 20px; border: 3px solid #fff; border-radius: 5px;"></span></div>
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin: 0 0 12px;">Sos municipio</h3>
+          <p style="font-size: 15.5px; line-height: 1.6; color: #C7D6EC; margin: 0 0 24px;">Diseñamos soluciones de gestión de RSU a la medida de tu localidad, con propuestas técnicas para licitaciones y convenios.</p>
+          <a href="Contacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; color: #0A2750; background: #99CC00; padding: 12px 22px; border-radius: 999px; text-decoration: none; display: inline-block; transition: transform .18s;" style-hover="transform: translateY(-2px);">Solicitar propuesta</a>
+        </div>
+        <div data-reveal="right" style="border-radius: 22px; padding: 40px 36px; background: linear-gradient(150deg, #2E7D32, #1B5E20); color: #fff;">
+          <div style="width: 52px; height: 52px; border-radius: 14px; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; margin-bottom: 22px;"><span style="width: 20px; height: 20px; border: 3px solid #fff; border-radius: 50%; border-right-color: transparent; transform: rotate(-45deg);"></span></div>
+          <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; margin: 0 0 12px;">Sos productor</h3>
+          <p style="font-size: 15.5px; line-height: 1.6; color: #DCEFD9; margin: 0 0 24px;">Accedé a compost y enmiendas orgánicas de calidad y a servicios de campo que mejoran tus suelos de forma sostenible.</p>
+          <a href="Agropecuario.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; color: #1B5E20; background: #BEE36A; padding: 12px 22px; border-radius: 999px; text-decoration: none; display: inline-block; transition: transform .18s;" style-hover="transform: translateY(-2px);">Ver productos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section style="background: linear-gradient(120deg, #99CC00 0%, #2E7D32 55%, #0D47A1 100%); position: relative; overflow: hidden;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 92px 32px; text-align: center; position: relative; z-index: 2;">
+      <h2 data-reveal="up" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 46px; line-height: 1.08; letter-spacing: -1.2px; color: #fff; margin: 0 0 18px; text-wrap: balance;">Transformemos juntos el Norte Grande</h2>
+      <p data-reveal="up" data-reveal-delay="80" style="font-size: 18.5px; line-height: 1.6; color: rgba(255,255,255,.92); max-width: 560px; margin: 0 auto 34px;">Sumate como municipio, productor, vecino o aliado. El próximo recurso empieza con una conversación.</p>
+      <div data-reveal="up" data-reveal-delay="160" style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;">
+        <a href="Contacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #0A2750; background: #fff; padding: 16px 32px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 30px rgba(0,0,0,.18); transition: transform .18s;" style-hover="transform: translateY(-2px);">Contactar al equipo</a>
+        <a href="Home.dc.html#comunidad" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #fff; background: rgba(255,255,255,.14); border: 1.5px solid rgba(255,255,255,.6); padding: 14.5px 30px; border-radius: 999px; text-decoration: none; transition: background .18s;" style-hover="background: rgba(255,255,255,.24);">Descargar la app</a>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this._boot = setTimeout(() => this._setup(document), 60);
+  }
+  _setup(root) {
+    const reveals = Array.from(root.querySelectorAll('[data-reveal]'));
+    reveals.forEach(el => {
+      const delay = el.getAttribute('data-reveal-delay') || '0';
+      el.style.transitionDelay = delay + 'ms';
+      el.style.willChange = 'opacity, transform';
+    });
+    const reveal = (el) => {
+      if (el.classList.contains('nc-in')) return;
+      el.classList.add('nc-in');
+      if (el.hasAttribute('data-count')) this._animateCount(el);
+    };
+    const check = () => {
+      const vh = window.innerHeight || 800;
+      reveals.forEach(el => {
+        if (el.classList.contains('nc-in')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.9 && r.bottom > 0) reveal(el);
+      });
+    };
+    this._check = check;
+    this._reveals = reveals;
+    this._revealAll = () => reveals.forEach(reveal);
+    // capture phase catches scroll from window OR any inner scroll container
+    document.addEventListener('scroll', check, { passive: true, capture: true });
+    window.addEventListener('resize', check);
+    requestAnimationFrame(() => { check(); requestAnimationFrame(check); });
+    // poll as a safety net for harnesses where scroll events don't reach us;
+    // stops itself once everything is revealed
+    this._poll = setInterval(() => {
+      check();
+      if (reveals.every(el => el.classList.contains('nc-in'))) clearInterval(this._poll);
+    }, 180);
+    this._fb = setTimeout(() => clearInterval(this._poll), 30000);
+  }
+  _animateCount(el) {
+    if (el._counted) return;
+    el._counted = true;
+    const target = parseFloat(el.getAttribute('data-count')) || 0;
+    const fmt = el.getAttribute('data-fmt');
+    const out = el.matches('span') ? el : (el.querySelector('div') || el);
+    const dur = 1700;
+    const start = performance.now();
+    const fmtVal = (v) => fmt === 'es' ? Math.round(v).toLocaleString('es-AR') : String(Math.round(v));
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 3);
+      out.textContent = fmtVal(target * eased);
+      if (t < 1) requestAnimationFrame(step);
+      else out.textContent = fmtVal(target);
+    };
+    requestAnimationFrame(step);
+  }
+  componentWillUnmount() {
+    if (this._fb) clearTimeout(this._fb);
+    if (this._boot) clearTimeout(this._boot);
+    if (this._fb) clearTimeout(this._fb);
+    if (this._poll) clearInterval(this._poll);
+    if (this._check) {
+      document.removeEventListener('scroll', this._check, { capture: true });
+      window.removeEventListener('resize', this._check);
+    }
+  }
+  renderVals() {
+    return { rootRef: (el) => { this._rootEl = el; } };
+  }
+}
+</script>
+</body>
+</html>

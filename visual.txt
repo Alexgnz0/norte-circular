@@ -1,0 +1,67 @@
+1. Fundamento de la Marca (El Concepto)
+La identidad visual de la cooperativa se estructura sobre la sinergia de dos pilares productivos:
+
+Gestión de Residuos (RSU): Representada por la logística, la eficiencia urbana, la tecnología de separación y la limpieza del entorno.
+
+Desarrollo Agropecuario: Representado por el retorno a la tierra, la transformación de materia orgánica en compost/enmiendas y la producción sustentable.
+
+El diseño busca proyectar la imagen de una organización sólida, moderna y con capacidad operativa para negociar tanto con municipios (licitaciones) como con productores privados del sector agroindustrial.
+
+2. Elementos del Logotipo
+A. Isotipo (El Símbolo)
+El imagotipo se compone de un monograma estilizado con las letras "NC":
+
+Estructura Dinámica: La letra "N" se traza con líneas firmes y ascendentes que denotan crecimiento y solidez institucional. Se conecta de forma continua con la "C".
+
+El Vector Circular: La letra "C" cierra el diseño emulando una flecha de reciclaje o economía circular, envolviendo el proceso.
+
+El Núcleo Orgánico: En el centro del circuito nace un brote o planta de tres hojas, que funciona como el elemento unificador. Simboliza de manera directa el destino final de la gestión: devolver nutrientes al suelo y potenciar el agro.
+
+B. Logotipo (Tipografía)
+Estilo: Fuente Sans-Serif (palo seco) geométrica en mayúsculas sostenidas.
+
+Impacto: Los grosores de la fuente transmiten peso institucional, seguridad y transparencia. Su diseño limpio garantiza que sea perfectamente legible calada en camiones de recolección, maquinaria agrícola, uniformes pesados o interfaces de aplicaciones móviles.
+
+3. Paleta de Colores Corporativa (Códigos Exactos)
+La selección cromática equilibra la tecnología limpia con la identidad de la tierra:
+
+Color	Código HEX	Aplicación y Significado Técnico
+Verde Cítrico / Eco	#99CC00	Representa la innovación, la energía de la transición ecológica y la tecnología aplicada a la sustentabilidad. Usado para destacar botones de acción y alertas en sistemas digitales.
+Verde Agro / Musgo	#2E7D32	Representa el campo, los cultivos, la fertilidad y la estabilidad operativa. Es el color base para indumentaria de campo y camiones.
+Azul Corporativo	#0D47A1	Transmite institucionalidad, seriedad, procesos técnicos rigurosos y transparencia de gestión ante organismos públicos.
+Gris Grafito	#333333	Usado para tipografías principales y texturas de contraste. Aporta neutralidad y un acabado industrial limpio.
+Blanco Técnico	#FAFAFA	Color de fondo principal para entornos web, aplicaciones y hojas membretadas, garantizando un alto contraste y descanso visual.
+4. Tono de Voz y Comunicación
+La cooperativa se comunica bajo un estándar B2B (Business to Business) e Institucional:
+
+Profesional y Técnico: Utiliza terminología precisa sobre valorización de residuos, economía de triple impacto y rendimiento agrícola.
+
+Eslogan de Cabecera: "Transformando Residuos en Recursos para el Norte Grande."
+
+5. Aplicación en Plataformas Digitales
+A. Sitio Web Institucional
+Estructura: Diseño por bloques limpios y corporativos. El banner principal despliega el eslogan sobre una fotografía aérea de alta resolución de un centro de tratamiento ambiental o un campo sembrado.
+
+Navegación: División clara en dos unidades de negocio:
+
+Servicios RSU: Orientado a municipios y grandes generadores (recolección, separación, logística).
+
+Desarrollo Agropecuario: Orientado a productores (insumos orgánicos, recuperación de suelos, labores de campo).
+
+B. Aplicación Móvil de Operación
+UI (Interfaz de Usuario): Minimalista, basada en tarjetas de información claras con bordes redondeados. Predominan los fondos blancos técnicos para evitar la fatiga visual de los operarios en el campo o en la planta.
+
+Secciones Principales:
+
+Waste Pick-up Scheduling: Módulo de programación, rutas de logística y asignación de tareas para las cuadrillas de RSU.
+
+Métricas de Impacto: Panel de control que computa los kilogramos recuperados y el volumen de material procesado.
+
+6. Aplicación de Marca en el Mundo Físico
+Indumentaria del Personal: Camisas y ropa de trabajo reforzada en color Verde Agro con el logo completo bordado en el pecho. Los operarios técnicos utilizan chalecos de alta visibilidad que incorporan el verde cítrico reflectivo para normas de seguridad.
+
+Credenciales de Identificación (Worker Badge): Tarjetas plásticas de PVC con diseño limpio; utilizan cordones institucionales en Azul Corporativo con el monograma "NC" impreso en blanco.
+
+Papelería Oficial: Hojas membretadas impresas en papel de fibra recuperada, con el isotipo como marca de agua sutil en el fondo y el bloque de firmas en Gris Grafito. Sobres comerciales con revestimiento interno en Azul Corporativo.
+
+Elementos Promocionales Técnicos: Agendas de lomo rígido y tazas de loza blanca o polímero de alta resistencia con el logo aplicado a un solo color para mantener una estética sobria y profesional en las oficinas de la administración.

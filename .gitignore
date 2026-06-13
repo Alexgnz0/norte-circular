@@ -1,0 +1,15 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencias
+node_modules/
+
+# Claude Code (config local)
+.claude/settings.local.json
+
+# Obsidian (estado local de paneles)
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+**/.obsidian/cache

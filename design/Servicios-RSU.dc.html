@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; }
+    [data-reveal] { opacity: 0; transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); }
+    [data-reveal="up"] { transform: translateY(30px); }
+    [data-reveal="left"] { transform: translateX(-30px); }
+    [data-reveal="right"] { transform: translateX(30px); }
+    [data-reveal].nc-in { opacity: 1 !important; transform: none !important; }
+      @media (max-width: 980px) {
+      [style*="repeat(6, 1fr)"] { grid-template-columns: repeat(3, 1fr) !important; }
+      [style*="repeat(5, 1fr)"] { grid-template-columns: repeat(3, 1fr) !important; }
+      [style*="repeat(4, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+      [style*="repeat(3, 1fr)"] { grid-template-columns: repeat(2, 1fr) !important; }
+      [style*="grid-template-columns: 1fr 1fr"],
+      [style*="grid-template-columns: 0.85fr 1fr"],
+      [style*="grid-template-columns: 0.9fr 1.1fr"],
+      [style*="grid-template-columns: 1.3fr 0.85fr"] { grid-template-columns: 1fr !important; }
+      h1 { font-size: 40px !important; }
+    }
+    @media (max-width: 620px) {
+      [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+      [style*="max-width: 1240px"] { padding-left: 22px !important; padding-right: 22px !important; }
+      [style*="padding: 104px 32px"], [style*="padding: 100px 32px"], [style*="padding: 96px 32px"] { padding-top: 58px !important; padding-bottom: 58px !important; }
+      h1 { font-size: 31px !important; line-height: 1.14 !important; }
+      h2 { font-size: 27px !important; line-height: 1.16 !important; }
+      [style*="width: 280px"] { max-width: 86vw !important; }
+    }
+  </style>
+</helmet>
+<div style="font-family: 'Manrope', sans-serif; background: #FAFAFA; color: #16242E; overflow-x: hidden;" data-screen-label="Servicios RSU">
+
+  <dc-import name="NavBar" active="rsu" hint-size="100%,76px"></dc-import>
+
+  <!-- HERO BAND -->
+  <section style="background: linear-gradient(120deg, #0A2750 0%, #0D47A1 100%); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -90px; right: -60px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(153,204,0,.16), transparent 70%);"></div>
+    <div style="max-width: 1240px; margin: 0 auto; padding: 84px 32px 76px; position: relative; z-index: 2;">
+      <div style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #8FB0DA; margin-bottom: 22px;"><a href="Home.dc.html" style="color: #8FB0DA; text-decoration: none;">Inicio</a> / Servicios RSU</div>
+      <div style="display: inline-flex; align-items: center; gap: 9px; background: rgba(153,204,0,.16); border: 1px solid rgba(153,204,0,.4); padding: 7px 14px; border-radius: 999px; margin-bottom: 20px;">
+        <span style="width: 15px; height: 15px; border: 2.5px solid #99CC00; border-radius: 4px;"></span>
+        <span style="font-family: 'Space Mono', monospace; font-size: 11.5px; letter-spacing: 1.5px; color: #BEE36A; text-transform: uppercase;">Para municipios</span>
+      </div>
+      <h1 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 50px; line-height: 1.06; letter-spacing: -1.3px; color: #fff; margin: 0 0 20px; max-width: 760px; text-wrap: balance;">Gestión integral de residuos sólidos urbanos</h1>
+      <p style="font-size: 18.5px; line-height: 1.6; color: #C7D6EC; max-width: 600px; margin: 0 0 32px;">Diseñamos, operamos y monitoreamos el sistema de RSU de tu localidad de punta a punta, con infraestructura, tecnología y trazabilidad propias.</p>
+      <a href="Contacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #0A2750; background: #99CC00; padding: 15px 30px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 28px rgba(153,204,0,.35); transition: transform .18s;" style-hover="transform: translateY(-2px);">Solicitar propuesta técnica</a>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="background: #fff; border-bottom: 1px solid #ECEFF3;">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 44px 32px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;">
+      <div data-reveal="up"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: #0D47A1;"><span data-count="14">0</span></div><div style="font-size: 14px; color: #6B7A85; margin-top: 4px;">Municipios operados</div></div>
+      <div data-reveal="up" data-reveal-delay="80"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: #0D47A1;"><span data-count="98">0</span>%</div><div style="font-size: 14px; color: #6B7A85; margin-top: 4px;">Cumplimiento de rutas</div></div>
+      <div data-reveal="up" data-reveal-delay="160"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: #0D47A1;"><span data-count="62">0</span>%</div><div style="font-size: 14px; color: #6B7A85; margin-top: 4px;">Tasa de valorización</div></div>
+      <div data-reveal="up" data-reveal-delay="240"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: #0D47A1;">24/7</div><div style="font-size: 14px; color: #6B7A85; margin-top: 4px;">Monitoreo y soporte</div></div>
+    </div>
+  </section>
+
+  <!-- SERVICE CARDS -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 100px 32px;">
+    <div data-reveal="up" style="margin-bottom: 52px; max-width: 620px;">
+      <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Qué incluye</span>
+      <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.12; letter-spacing: -1px; color: #0A2750; margin: 16px 0 0;">Un sistema completo, no servicios sueltos</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <div data-reveal="up" data-reveal-delay="0" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 20px; padding: 32px 28px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="width: 50px; height: 50px; border-radius: 13px; background: #EBF1FB; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><span style="width: 16px; height: 16px; border: 2.5px solid #0D47A1; border-radius: 4px;"></span></div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #0A2750; margin: 0 0 9px;">Recolección diferenciada</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0;">Rutas optimizadas y flota propia para recolección selectiva domiciliaria y de grandes generadores.</p>
+      </div>
+      <div data-reveal="up" data-reveal-delay="80" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 20px; padding: 32px 28px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="width: 50px; height: 50px; border-radius: 13px; background: #EBF1FB; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><span style="width: 18px; height: 18px; border: 2.5px solid #0D47A1;"></span></div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #0A2750; margin: 0 0 9px;">Plantas de clasificación</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0;">Centros de separación donde recuperamos reciclables y preparamos los flujos para su valorización.</p>
+      </div>
+      <div data-reveal="up" data-reveal-delay="160" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 20px; padding: 32px 28px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="width: 50px; height: 50px; border-radius: 13px; background: #ECF6EC; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><span style="width: 18px; height: 18px; border: 2.5px solid #2E7D32; border-radius: 50%; border-right-color: transparent; transform: rotate(-45deg);"></span></div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #0A2750; margin: 0 0 9px;">Tratamiento y compostaje</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0;">Compostaje de la fracción orgánica que se transforma en enmiendas para el desarrollo agropecuario.</p>
+      </div>
+      <div data-reveal="up" data-reveal-delay="0" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 20px; padding: 32px 28px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="width: 50px; height: 50px; border-radius: 13px; background: #F3F7EE; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><span style="width: 15px; height: 15px; border-radius: 50%; background: #99CC00;"></span></div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #0A2750; margin: 0 0 9px;">Valorización de reciclables</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0;">Acondicionamiento y comercialización de materiales recuperados, cerrando el ciclo del residuo.</p>
+      </div>
+      <div data-reveal="up" data-reveal-delay="80" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 20px; padding: 32px 28px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="width: 50px; height: 50px; border-radius: 13px; background: #EBF1FB; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; gap: 3px;"><span style="width: 4px; height: 16px; background: #0D47A1; border-radius: 2px;"></span><span style="width: 4px; height: 11px; background: #0D47A1; border-radius: 2px;"></span><span style="width: 4px; height: 19px; background: #0D47A1; border-radius: 2px;"></span></div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #0A2750; margin: 0 0 9px;">Trazabilidad y reportes</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0;">Tableros con indicadores de cobertura, toneladas y desvío de relleno para la gestión municipal.</p>
+      </div>
+      <div data-reveal="up" data-reveal-delay="160" style="background: #fff; border: 1px solid #ECEFF3; border-radius: 20px; padding: 32px 28px; transition: transform .25s, box-shadow .25s;" style-hover="transform: translateY(-6px); box-shadow: 0 22px 44px rgba(10,39,80,.08);">
+        <div style="width: 50px; height: 50px; border-radius: 13px; background: #ECF6EC; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"><span style="width: 18px; height: 18px; border: 2.5px solid #2E7D32; border-radius: 50%; border-top-color: transparent; transform: rotate(45deg);"></span></div>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: #0A2750; margin: 0 0 9px;">Logística regional</h3>
+        <p style="font-size: 14.5px; line-height: 1.6; color: #5A6B78; margin: 0;">Escala del Norte Grande: coordinación entre localidades para optimizar costos y disposición final.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section style="background: linear-gradient(180deg, #EEF3FB 0%, #FAFAFA 100%);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px;">
+      <div data-reveal="up" style="text-align: center; max-width: 640px; margin: 0 auto 56px;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #0D47A1; text-transform: uppercase;">Cómo trabajamos</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.12; letter-spacing: -1px; color: #0A2750; margin: 16px 0 0;">Cuatro pasos, una transición</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+        <div data-reveal="up" data-reveal-delay="0" style="background: #fff; border: 1px solid #E3EAF4; border-radius: 18px; padding: 30px 24px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #99CC00; margin-bottom: 12px;">01</div><h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; color: #0A2750; margin: 0 0 8px;">Diagnóstico</h4><p style="font-size: 14px; line-height: 1.55; color: #6B7A85; margin: 0;">Relevamiento del sistema actual de tu localidad y sus necesidades.</p></div>
+        <div data-reveal="up" data-reveal-delay="100" style="background: #fff; border: 1px solid #E3EAF4; border-radius: 18px; padding: 30px 24px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #99CC00; margin-bottom: 12px;">02</div><h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; color: #0A2750; margin: 0 0 8px;">Diseño</h4><p style="font-size: 14px; line-height: 1.55; color: #6B7A85; margin: 0;">Propuesta técnica y económica a medida para la licitación.</p></div>
+        <div data-reveal="up" data-reveal-delay="200" style="background: #fff; border: 1px solid #E3EAF4; border-radius: 18px; padding: 30px 24px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #99CC00; margin-bottom: 12px;">03</div><h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; color: #0A2750; margin: 0 0 8px;">Implementación</h4><p style="font-size: 14px; line-height: 1.55; color: #6B7A85; margin: 0;">Puesta en marcha de rutas, plantas y equipos con tu comunidad.</p></div>
+        <div data-reveal="up" data-reveal-delay="300" style="background: linear-gradient(150deg, #0D47A1, #0A2750); border-radius: 18px; padding: 30px 24px;"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: #BEE36A; margin-bottom: 12px;">04</div><h4 style="font-family: 'Space Grotesk', sans-serif; font-size: 17px; color: #fff; margin: 0 0 8px;">Monitoreo</h4><p style="font-size: 14px; line-height: 1.55; color: #C7D6EC; margin: 0;">Reportes continuos y mejora del desempeño del sistema.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA TU MUNICIPIO -->
+  <section style="max-width: 1240px; margin: 0 auto; padding: 100px 32px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+      <div data-reveal="left" style="position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4/3; background: repeating-linear-gradient(135deg, #E3E8EC 0 14px, #EDF1F4 14px 28px); display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 1px; color: #7C8A96; background: #fff; padding: 9px 16px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.06);">FOTO · operación en municipio</span>
+      </div>
+      <div data-reveal="right">
+        <span style="font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: 2px; color: #2E7D32; text-transform: uppercase;">Para tu gestión</span>
+        <h2 style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.14; letter-spacing: -1px; color: #0A2750; margin: 16px 0 18px;">Resultados que tu comunidad ve</h2>
+        <div style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: flex; gap: 13px; align-items: flex-start;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #99CC00; margin-top: 8px; flex: none;"></span><div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; color: #0A2750;">Menos residuos a relleno</div><div style="font-size: 14.5px; color: #6B7A85; line-height: 1.55;">Aumentamos la valorización y extendemos la vida útil de la disposición final.</div></div></div>
+          <div style="display: flex; gap: 13px; align-items: flex-start;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #99CC00; margin-top: 8px; flex: none;"></span><div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; color: #0A2750;">Empleo local y cooperativo</div><div style="font-size: 14.5px; color: #6B7A85; line-height: 1.55;">Generamos trabajo formal en cada localidad donde operamos.</div></div></div>
+          <div style="display: flex; gap: 13px; align-items: flex-start;"><span style="width: 8px; height: 8px; border-radius: 50%; background: #99CC00; margin-top: 8px; flex: none;"></span><div><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 16px; color: #0A2750;">Datos para decidir</div><div style="font-size: 14.5px; color: #6B7A85; line-height: 1.55;">Indicadores claros para rendir cuentas y planificar políticas públicas.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background: linear-gradient(120deg, #0D47A1 0%, #2E7D32 100%);">
+    <div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px; text-align: center;">
+      <h2 data-reveal="up" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -1px; color: #fff; margin: 0 0 16px;">¿Listo para transformar la gestión de tu municipio?</h2>
+      <p data-reveal="up" data-reveal-delay="80" style="font-size: 18px; color: rgba(255,255,255,.9); max-width: 540px; margin: 0 auto 30px;">Contanos sobre tu localidad y preparamos una propuesta a tu medida.</p>
+      <a data-reveal="up" data-reveal-delay="160" href="Contacto.dc.html" style="font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 16px; color: #0A2750; background: #99CC00; padding: 16px 32px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 30px rgba(0,0,0,.18); display: inline-block; transition: transform .18s;" style-hover="transform: translateY(-2px);">Solicitar propuesta</a>
+    </div>
+  </section>
+
+  <dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  componentDidMount() { this._boot = setTimeout(() => this._setup(document), 60); }
+  _setup(root) {
+    const reveals = Array.from(root.querySelectorAll('[data-reveal]'));
+    reveals.forEach(el => { el.style.transitionDelay = (el.getAttribute('data-reveal-delay') || '0') + 'ms'; el.style.willChange = 'opacity, transform'; });
+    const reveal = (el) => { if (el.classList.contains('nc-in')) return; el.classList.add('nc-in'); if (el.hasAttribute('data-count')) this._animateCount(el); };
+    const check = () => { const vh = window.innerHeight || 800; reveals.forEach(el => { if (el.classList.contains('nc-in')) return; const r = el.getBoundingClientRect(); if (r.top < vh * 0.9 && r.bottom > 0) reveal(el); }); };
+    this._check = check;
+    document.addEventListener('scroll', check, { passive: true, capture: true });
+    window.addEventListener('resize', check);
+    requestAnimationFrame(() => { check(); requestAnimationFrame(check); });
+    this._poll = setInterval(() => { check(); if (reveals.every(el => el.classList.contains('nc-in'))) clearInterval(this._poll); }, 180);
+    this._fb = setTimeout(() => clearInterval(this._poll), 30000);
+  }
+  _animateCount(el) {
+    if (el._counted) return; el._counted = true;
+    const target = parseFloat(el.getAttribute('data-count')) || 0;
+    const fmt = el.getAttribute('data-fmt');
+    const out = el.matches('span') ? el : (el.querySelector('div') || el);
+    const dur = 1700, start = performance.now();
+    const fmtVal = v => fmt === 'es' ? Math.round(v).toLocaleString('es-AR') : String(Math.round(v));
+    const step = now => { const t = Math.min(1, (now - start) / dur); const e = 1 - Math.pow(1 - t, 3); out.textContent = fmtVal(target * e); if (t < 1) requestAnimationFrame(step); else out.textContent = fmtVal(target); };
+    requestAnimationFrame(step);
+  }
+  componentWillUnmount() { if (this._boot) clearTimeout(this._boot); if (this._fb) clearTimeout(this._fb); if (this._poll) clearInterval(this._poll); if (this._check) { document.removeEventListener('scroll', this._check, { capture: true }); window.removeEventListener('resize', this._check); } }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
